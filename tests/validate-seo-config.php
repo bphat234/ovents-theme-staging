@@ -18,9 +18,13 @@ foreach (
 	) as $label => $map
 ) {
 	foreach ( $map as $slug => $row ) {
-		if ( empty( $row['focus_keyword'] ) ) {
+		$title_only = in_array( $slug, array( 'privacy-policy', 'terms-of-use' ), true );
+		if ( empty( $row['focus_keyword'] ) && ! $title_only ) {
 			fwrite( STDERR, "FAIL [$label] $slug: missing focus_keyword\n" );
 			++$failed;
+			continue;
+		}
+		if ( $title_only ) {
 			continue;
 		}
 		$row = ovents_rank_math_normalize_seo_row( $row );

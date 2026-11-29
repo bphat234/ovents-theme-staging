@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'OVENTS_VERSION', '2.9.86' );
+define( 'OVENTS_VERSION', '2.9.87' );
 
 require_once get_template_directory() . '/inc/env.php';
 require_once get_template_directory() . '/inc/staging-guard.php';
@@ -52,6 +52,8 @@ add_action(
 				'footer'  => __( 'Footer Menu', 'ovents' ),
 			)
 		);
+		add_image_size( 'ovents-journal-768', 768, 0, false );
+		add_image_size( 'ovents-journal-1024', 1024, 0, false );
 	}
 );
 
@@ -72,11 +74,19 @@ add_action(
 			array(),
 			null
 		);
+		$style_path = get_template_directory() . '/style.min.css';
+		$style_uri  = get_theme_file_uri( 'style.min.css' );
+		if ( ! is_readable( $style_path ) ) {
+			$style_uri = get_stylesheet_uri();
+			$style_ver = OVENTS_VERSION;
+		} else {
+			$style_ver = (string) filemtime( $style_path );
+		}
 		wp_enqueue_style(
 			'ovents-style',
-			get_stylesheet_uri(),
+			$style_uri,
 			array( 'ovents-fonts' ),
-			OVENTS_VERSION
+			$style_ver
 		);
 		wp_enqueue_script(
 			'ovents-main',
@@ -104,6 +114,18 @@ add_action(
 );
 
 add_action(
+	'wp_enqueue_scripts',
+	function () {
+		if ( is_admin() ) {
+			return;
+		}
+		wp_dequeue_script( 'jquery-migrate' );
+		wp_deregister_script( 'jquery-migrate' );
+	},
+	100
+);
+
+add_action(
 	'wp_head',
 	function () {
 		if ( is_front_page() && function_exists( 'ovents_home_hero_webp_preload_urls' ) ) {
@@ -113,6 +135,15 @@ add_action(
 			}
 			if ( ! empty( $hero_preloads['desktop'] ) ) {
 				echo '<link rel="preload" as="image" type="image/webp" fetchpriority="high" href="' . esc_url( $hero_preloads['desktop'] ) . '" media="(min-width: 768px)">' . "\n";
+			}
+		}
+		if ( ! is_front_page() && function_exists( 'ovents_lcp_preload_urls_for_request' ) ) {
+			$lcp = ovents_lcp_preload_urls_for_request();
+			if ( ! empty( $lcp['mobile'] ) ) {
+				echo '<link rel="preload" as="image" type="' . esc_attr( $lcp['mobile_type'] ?? 'image/webp' ) . '" fetchpriority="high" href="' . esc_url( $lcp['mobile'] ) . '" media="(max-width: 767px)">' . "\n";
+			}
+			if ( ! empty( $lcp['desktop'] ) ) {
+				echo '<link rel="preload" as="image" type="' . esc_attr( $lcp['desktop_type'] ?? 'image/webp' ) . '" fetchpriority="high" href="' . esc_url( $lcp['desktop'] ) . '" media="(min-width: 768px)">' . "\n";
 			}
 		}
 		if ( ! has_site_icon() ) {

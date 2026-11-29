@@ -109,6 +109,15 @@
     "notes": "Weddings page hero. D11 / ERICA & SAMUEL-304.jpg, 13 Sep 2018. Also a home-hero alternate.",
     "outputs": [
       {
+        "path": "hero-erica-samuel-bridge-800.webp",
+        "width": 800,
+        "height": 446,
+        "bytes": 73664,
+        "format": "webp",
+        "quality": 78,
+        "role": "mobile"
+      },
+      {
         "path": "hero-erica-samuel-bridge-2400.webp",
         "width": 2400,
         "height": 1339,

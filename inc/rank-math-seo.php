@@ -188,7 +188,11 @@ function ovents_rank_math_apply_seo_row( $post_id, $row ) {
 		update_post_meta( $post_id, 'rank_math_description', $row['description'] );
 	}
 	if ( ! empty( $row['focus_keyword'] ) ) {
-		update_post_meta( $post_id, 'rank_math_focus_keyword', $row['focus_keyword'] );
+		$keywords = (string) $row['focus_keyword'];
+		if ( ! empty( $row['focus_keyword_secondary'] ) ) {
+			$keywords .= ', ' . $row['focus_keyword_secondary'];
+		}
+		update_post_meta( $post_id, 'rank_math_focus_keyword', $keywords );
 	} elseif ( array_key_exists( 'focus_keyword', $row ) && '' === $row['focus_keyword'] ) {
 		delete_post_meta( $post_id, 'rank_math_focus_keyword' );
 	}
@@ -230,17 +234,19 @@ function ovents_sync_rank_math_page_meta() {
 			'order'          => 'ASC',
 		)
 	);
+	$journal_map = ovents_journal_seo_config();
 	foreach ( $journal_posts as $post ) {
-		if ( ! $post instanceof WP_Post || ! function_exists( 'ovents_journal_seo_row_for_post' ) ) {
+		if ( ! $post instanceof WP_Post ) {
 			continue;
 		}
-		$row = ovents_journal_seo_row_for_post( $post );
-		if ( is_array( $row ) ) {
-			ovents_rank_math_apply_seo_row( (int) $post->ID, $row );
+		if ( ! isset( $journal_map[ $post->post_name ] ) ) {
+			continue;
 		}
+		ovents_rank_math_apply_seo_row( (int) $post->ID, $journal_map[ $post->post_name ] );
 	}
 
 	if ( defined( 'OVENTS_PORTFOLIO_CPT' ) ) {
+		$portfolio_map = ovents_portfolio_seo_config();
 		$portfolio_posts = get_posts(
 			array(
 				'post_type'      => OVENTS_PORTFOLIO_CPT,
@@ -254,12 +260,10 @@ function ovents_sync_rank_math_page_meta() {
 			if ( ! $post instanceof WP_Post ) {
 				continue;
 			}
-			$row = function_exists( 'ovents_portfolio_seo_row_for_post' )
-				? ovents_portfolio_seo_row_for_post( $post )
-				: null;
-			if ( is_array( $row ) ) {
-				ovents_rank_math_apply_seo_row( (int) $post->ID, $row );
+			if ( ! isset( $portfolio_map[ $post->post_name ] ) ) {
+				continue;
 			}
+			ovents_rank_math_apply_seo_row( (int) $post->ID, $portfolio_map[ $post->post_name ] );
 		}
 	}
 

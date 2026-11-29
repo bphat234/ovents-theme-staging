@@ -29,9 +29,12 @@ add_action(
 		wp_enqueue_script(
 			'ovents-consent',
 			get_theme_file_uri( 'assets/js/consent.js' ),
-			array( 'jquery' ),
+			array(),
 			OVENTS_VERSION,
-			true
+			array(
+				'in_footer' => true,
+				'strategy'  => 'defer',
+			)
 		);
 		wp_localize_script(
 			'ovents-consent',

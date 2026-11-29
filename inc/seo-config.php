@@ -18,69 +18,67 @@ function ovents_seo_config() {
 	return array(
 		'home'             => array(
 			'title'          => 'Luxury Event Planner London & the UK | Ovents',
-			'description'    => 'Luxury event planning and coordination in London and across the UK. Weddings, parties and corporate events, planned so you can be present.',
+			'description'    => 'Luxury event planner London: planning and coordination across the UK. Weddings, parties and corporate events, planned so you can be present.',
 			'h1'             => 'Luxury wedding and event planners in London',
 			'focus_keyword'  => 'luxury event planner London',
 		),
 		'weddings'         => array(
 			'title'          => 'Luxury Wedding Planner London & UK | Ovents',
-			'description'    => 'A luxury wedding planner in London, working across the UK. Full planning or on-the-day coordination, shaped around you.',
+			'description'    => 'Luxury wedding planner London, working across the UK. Full planning or on-the-day coordination, shaped around you.',
 			'h1'             => 'Luxury wedding planners in London',
 			'focus_keyword'  => 'luxury wedding planner London',
 		),
 		'corporate-events' => array(
 			'title'          => 'Corporate Event Planner London & UK | Ovents',
-			'description'    => 'Discreet, polished corporate events in London and across the UK, planned for clients, colleagues and partners.',
+			'description'    => 'Corporate event planner London: discreet, polished events across the UK, planned for clients, colleagues and partners.',
 			'h1'             => 'Corporate event planners in London',
 			'focus_keyword'  => 'corporate event planner London',
 		),
 		'parties'          => array(
 			'title'          => 'Private Party Planner London & UK | Ovents',
-			'description'    => 'A party planner in London, working across the UK. Birthdays, anniversaries and private celebrations, planned so you can enjoy them.',
+			'description'    => 'Private party planner London, working across the UK. Birthdays, anniversaries and private celebrations, planned so you can enjoy them.',
 			'h1'             => 'Private party planners in London',
 			'focus_keyword'  => 'private party planner London',
 		),
 		'about'            => array(
-			'title'          => 'About Ovents | London Event Planners',
-			'description'    => 'Meet Titilope Fagbore and the Ovents team, luxury wedding and event planners in London, working across the UK.',
+			'title'          => 'Luxury event planners in London | Ovents',
+			'description'    => 'Meet Titilope Fagbore and the Ovents team, luxury event planners in London, working across the UK.',
 			'h1'             => 'Luxury event planners in London',
-			'focus_keyword'  => 'London event planners',
+			'focus_keyword'  => 'luxury event planners in London',
 		),
 		'contact'          => array(
-			'title'          => 'Contact Ovents | Event Planner London Contact',
-			'description'    => 'Planning a wedding, corporate event or private celebration? Get in touch with Ovents, a luxury event planner in London.',
+			'title'          => 'Contact event planner London | Ovents',
+			'description'    => 'Contact event planner London about a wedding, corporate event or private celebration. Get in touch with Ovents.',
 			'h1'             => 'Let’s plan your event',
-			'focus_keyword'  => 'event planner London contact',
+			'focus_keyword'  => 'contact event planner London',
 		),
 		'faq'              => array(
 			'title'          => 'Event Planning FAQs London | Ovents',
-			'description'    => 'Answers to common questions about wedding, corporate and party planning with Ovents, a London event planner working across the UK.',
+			'description'    => 'Event planning FAQs: answers on wedding, corporate and party planning with Ovents, a London event planner working across the UK.',
 			'h1'             => 'Event planning FAQs',
-			'focus_keyword'  => 'event planning FAQs London',
+			'focus_keyword'  => 'event planning FAQs',
 		),
 		'portfolio'        => array(
 			'title'          => 'Luxury Event Portfolio London | Ovents',
-			'description'    => 'Selected weddings, private celebrations and events planned by Ovents, the London luxury event planner working across the UK.',
+			'description'    => 'Luxury event portfolio London: selected weddings, private celebrations and events planned by Ovents, working across the UK.',
 			'h1'             => 'Selected celebrations',
 			'focus_keyword'  => 'luxury event portfolio London',
 		),
 		'blog'             => array(
-			'title'          => 'Event Planning Journal London | Ovents',
-			'description'    => 'Practical wedding, corporate event and private party planning guides from Ovents, luxury event planners in London serving clients across the UK.',
+			'title'          => 'London wedding and event planning journal | Ovents',
+			'description'    => 'The London wedding and event planning journal: practical guides from Ovents, luxury event planners serving clients across the UK.',
 			'h1'             => 'The Ovents Journal',
-			'focus_keyword'  => 'event planning journal London',
+			'focus_keyword'  => 'London wedding and event planning journal',
 		),
 		'privacy-policy'   => array(
-			'title'          => 'Privacy Policy Ovents | Ovents',
-			'description'    => 'UK GDPR privacy policy for Ovents LTD: what we collect, lawful bases, cookies, retention and your rights.',
-			'h1'             => 'Privacy policy',
-			'focus_keyword'  => 'privacy policy Ovents',
+			'title'       => 'Ovents privacy policy',
+			'description' => 'UK GDPR privacy policy for Ovents LTD: what we collect, lawful bases, cookies, retention and your rights.',
+			'h1'          => 'Privacy policy',
 		),
 		'terms-of-use'     => array(
-			'title'          => 'Terms of Use Ovents | Ovents',
-			'description'    => 'Website terms of use for Ovents LTD, including acceptable use, liability and governing law.',
-			'h1'             => 'Terms of use',
-			'focus_keyword'  => 'terms of use Ovents',
+			'title'       => 'Ovents terms of use',
+			'description' => 'Website terms of use for Ovents LTD, including acceptable use, liability and governing law.',
+			'h1'          => 'Terms of use',
 		),
 	);
 }
@@ -173,10 +171,10 @@ function ovents_seo_for_request() {
 	if ( function_exists( 'ovents_portfolio_get_meta' ) && is_singular( OVENTS_PORTFOLIO_CPT ) ) {
 		$post = get_queried_object();
 		if ( $post instanceof WP_Post ) {
-			if ( function_exists( 'ovents_portfolio_seo_config' ) ) {
-				$map = ovents_portfolio_seo_config();
-				if ( isset( $map[ $post->post_name ] ) ) {
-					return $map[ $post->post_name ];
+			if ( function_exists( 'ovents_portfolio_seo_row_for_post' ) ) {
+				$row = ovents_portfolio_seo_row_for_post( $post );
+				if ( is_array( $row ) ) {
+					return $row;
 				}
 			}
 			$meta = ovents_portfolio_get_meta( $post );

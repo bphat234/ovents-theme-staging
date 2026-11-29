@@ -10,35 +10,39 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * @return array<string, array{title: string, description: string, focus_keyword: string}>
+ * @return array<string, array{title: string, description: string, focus_keyword: string, focus_keyword_secondary?: string}>
  */
 function ovents_portfolio_seo_config() {
 	return array(
 		'erica-samuel'       => array(
-			'title'         => 'Erica & Samuel Wedding | London Wedding Planning | Ovents',
-			'description'   => "Erica and Samuel's wedding, planned by Ovents.",
-			'focus_keyword' => 'London wedding planning',
+			'title'                  => 'Erica & Samuel wedding planning London | Ovents',
+			'description'            => 'Erica & Samuel wedding planning London, planned by Ovents.',
+			'focus_keyword'          => 'Erica & Samuel wedding planning London',
+			'focus_keyword_secondary' => 'London wedding planning',
 		),
 		'funmi-yemi'         => array(
-			'title'         => 'Funmi & Yemi Wedding | Luxury Wedding London | Ovents',
-			'description'   => "Funmi and Yemi's wedding, planned by Ovents.",
-			'focus_keyword' => 'luxury wedding London',
+			'title'                  => 'Funmi & Yemi wedding planning London | Ovents',
+			'description'            => 'Funmi & Yemi wedding planning London, planned by Ovents.',
+			'focus_keyword'          => 'Funmi & Yemi wedding planning London',
+			'focus_keyword_secondary' => 'luxury wedding London',
 		),
 		'the-planners-table' => array(
-			'title'         => "The Planner's Table | Corporate Event Planning London | Ovents",
-			'description'   => "The Planner's Table, a lunch and learn for event professionals organised by Ovents in April 2026.",
-			'focus_keyword' => 'corporate event planning London',
+			'title'                  => "The Planner's Table lunch and learn | Ovents",
+			'description'            => "The Planner's Table lunch and learn for event professionals, organised by Ovents in April 2026.",
+			'focus_keyword'          => "The Planner's Table lunch and learn",
+			'focus_keyword_secondary' => 'event professionals',
 		),
 		'gloria-daniel'      => array(
-			'title'         => 'Gloria & Daniel Wedding | Wedding Coordination London | Ovents',
-			'description'   => "Gloria and Daniel's wedding, planned by Ovents.",
-			'focus_keyword' => 'wedding coordination London',
+			'title'                  => 'Gloria & Daniel wedding planning London | Ovents',
+			'description'            => 'Gloria & Daniel wedding planning London, planned by Ovents.',
+			'focus_keyword'          => 'Gloria & Daniel wedding planning London',
+			'focus_keyword_secondary' => 'wedding coordination London',
 		),
 	);
 }
 
 /**
- * SEO row for a portfolio event (curated map or publish fallback).
+ * SEO row for a portfolio event (curated map only).
  *
  * @param WP_Post $post Portfolio post.
  * @return array{title: string, description: string, focus_keyword: string}|null
@@ -48,35 +52,5 @@ function ovents_portfolio_seo_row_for_post( WP_Post $post ) {
 	if ( isset( $map[ $post->post_name ] ) ) {
 		return $map[ $post->post_name ];
 	}
-	if ( 'publish' !== $post->post_status ) {
-		return null;
-	}
-	if ( function_exists( 'ovents_portfolio_get_meta' ) ) {
-		$meta = ovents_portfolio_get_meta( $post );
-		$type = strtolower( (string) ( $meta['type_label'] ?? '' ) );
-		if ( false !== strpos( $type, 'wedding' ) ) {
-			$keyword = 'London wedding planning';
-		} elseif ( false !== strpos( $type, 'corporate' ) ) {
-			$keyword = 'corporate event planning London';
-		} else {
-			$keyword = 'luxury event portfolio London';
-		}
-		$display = get_the_title( $post );
-		return array(
-			'title'         => $display . ' | ' . ucwords( $keyword ) . ' | Ovents',
-			'description'   => $meta['meta_desc'] ?: wp_strip_all_tags( ovents_portfolio_visible_intro( $meta ) ),
-			'focus_keyword' => $keyword,
-		);
-	}
-	$keyword = 'luxury event portfolio London';
-	$display = get_the_title( $post );
-	return array(
-		'title'         => $display . ' | Luxury Event Portfolio London | Ovents',
-		'description'   => sprintf(
-			/* translators: %s: event title */
-			__( '%s — planned by Ovents, luxury event planners in London.', 'ovents' ),
-			$display
-		),
-		'focus_keyword' => $keyword,
-	);
+	return null;
 }

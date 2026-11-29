@@ -18,7 +18,17 @@ $contact   = (string) $config['contact'];
 
 $hero_bg_markup   = '';
 $hero_bg_rendered = false;
-if ( ! empty( $config['image_name'] ) && function_exists( 'ovents_render_manifest_image' ) ) {
+if ( is_singular( 'post' ) && has_post_thumbnail() && function_exists( 'ovents_render_journal_post_hero_image' ) ) {
+	ob_start();
+	$hero_bg_rendered = ovents_render_journal_post_hero_image(
+		(int) get_queried_object_id(),
+		array(
+			'img_class'     => 'inner-hero__bg',
+			'fetchpriority' => 'high',
+		)
+	);
+	$hero_bg_markup = trim( (string) ob_get_clean() );
+} elseif ( ! empty( $config['image_name'] ) && function_exists( 'ovents_render_manifest_image' ) ) {
 	ob_start();
 	ovents_render_manifest_image(
 		(string) $config['image_name'],

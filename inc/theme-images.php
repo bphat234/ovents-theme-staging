@@ -139,6 +139,70 @@ function ovents_render_manifest_image( $name, $args = array() ) {
 		}
 	}
 
+	$mobile_webp = '';
+	$mobile_jpg  = '';
+	foreach ( $item['outputs'] as $out ) {
+		if ( empty( $out['path'] ) || ! ovents_theme_img_readable( $out['path'] ) ) {
+			continue;
+		}
+		$role   = isset( $out['role'] ) ? (string) $out['role'] : '';
+		$format = isset( $out['format'] ) ? (string) $out['format'] : '';
+		$w      = (int) ( $out['width'] ?? 0 );
+		if ( 'mobile' === $role && 'webp' === $format && ( 800 === $w || 768 === $w ) ) {
+			$mobile_webp = (string) $out['path'];
+		}
+		if ( 'mobile' === $role && ( 'jpeg' === $format || 'jpg' === $format ) && 800 === $w ) {
+			$mobile_jpg = (string) $out['path'];
+		}
+	}
+
+	if ( 'hero' === $category && ( $webp_1200 || $webp_2400 || $mobile_webp ) ) {
+		$base_uri = get_theme_file_uri( 'assets/img/' );
+		$alt      = isset( $item['alt'] ) ? (string) $item['alt'] : '';
+		$pos      = isset( $item['object_position'] ) ? (string) $item['object_position'] : 'center center';
+		$sizes    = (string) $args['sizes'];
+		if ( '' === $sizes ) {
+			$sizes = '100vw';
+		}
+		$desktop_webp_srcset = array();
+		if ( $webp_1200 ) {
+			$desktop_webp_srcset[] = esc_url( $base_uri . $webp_1200 ) . ' 1200w';
+		}
+		if ( $webp_2400 ) {
+			$desktop_webp_srcset[] = esc_url( $base_uri . $webp_2400 ) . ' 2400w';
+		}
+		if ( $webp_1600 && ! $webp_1200 ) {
+			$desktop_webp_srcset[] = esc_url( $base_uri . $webp_1600 ) . ' 1600w';
+		}
+		$fallback_src = $jpg_path ? $base_uri . $jpg_path : ( $mobile_webp ? $base_uri . $mobile_webp : '' );
+		if ( '' === $fallback_src ) {
+			return;
+		}
+		printf( '<picture%s>', $args['class'] ? ' class="' . esc_attr( (string) $args['class'] ) . '"' : '' );
+		if ( $mobile_webp ) {
+			printf(
+				'<source type="image/webp" media="(max-width: 767px)" srcset="%s">',
+				esc_url( $base_uri . $mobile_webp )
+			);
+		}
+		if ( $mobile_jpg ) {
+			printf(
+				'<source type="image/jpeg" media="(max-width: 767px)" srcset="%s">',
+				esc_url( $base_uri . $mobile_jpg )
+			);
+		}
+		if ( $desktop_webp_srcset ) {
+			printf(
+				'<source type="image/webp" media="(min-width: 768px)" srcset="%s" sizes="%s">',
+				esc_attr( implode( ', ', $desktop_webp_srcset ) ),
+				esc_attr( $sizes )
+			);
+		}
+		echo '<img class="' . esc_attr( (string) $args['img_class'] ) . '" src="' . esc_url( $fallback_src ) . '" width="' . (int) $width . '" height="' . (int) $height . '" alt="' . esc_attr( $alt ) . '" loading="' . esc_attr( (string) $args['loading'] ) . '" decoding="' . esc_attr( (string) $args['decoding'] ) . '" fetchpriority="' . esc_attr( (string) $args['fetchpriority'] ) . '" sizes="' . esc_attr( $sizes ) . '" style="object-position:' . esc_attr( $pos ) . ';">';
+		echo '</picture>';
+		return;
+	}
+
 	$webp_srcset = array();
 	if ( $webp_800 ) {
 		$webp_srcset[] = esc_url( $base_uri . $webp_800 ) . ' 800w';
@@ -320,11 +384,154 @@ function ovents_home_hero_webp_preload_urls() {
 		$url  = get_theme_file_uri( 'assets/img/' . $path );
 		if ( 'mobile' === $role && 800 === $w ) {
 			$urls['mobile'] = $url;
-		} elseif ( 'desktop' === $role && 2400 === $w ) {
+		}
+		if ( 1200 === $w ) {
 			$urls['desktop'] = $url;
 		}
 	}
 	return $urls;
+}
+
+/**
+ * Responsive hero WebP preload URLs for inner-page manifest heroes.
+ *
+ * @param string $name Manifest image name.
+ * @return array{mobile?: string, desktop?: string}
+ */
+function ovents_manifest_hero_preload_urls( $name ) {
+	$item = ovents_theme_manifest_image( $name );
+	if ( ! $item || empty( $item['outputs'] ) ) {
+		return array();
+	}
+	$urls = array();
+	foreach ( $item['outputs'] as $out ) {
+		if ( empty( $out['path'] ) || 'webp' !== ( $out['format'] ?? '' ) ) {
+			continue;
+		}
+		$role = isset( $out['role'] ) ? (string) $out['role'] : 'desktop';
+		$w    = (int) ( $out['width'] ?? 0 );
+		$url  = get_theme_file_uri( 'assets/img/' . $out['path'] );
+		if ( 'mobile' === $role && ( 800 === $w || 768 === $w ) ) {
+			$urls['mobile'] = $url;
+		} elseif ( 'desktop' === $role && 1200 === $w ) {
+			$urls['desktop'] = $url;
+		} elseif ( 'desktop' !== $role && 800 === $w && 'mobile' !== $role ) {
+			$urls['mobile'] = $url;
+		}
+	}
+	if ( empty( $urls['desktop'] ) ) {
+		foreach ( $item['outputs'] as $out ) {
+			if ( empty( $out['path'] ) || 'webp' !== ( $out['format'] ?? '' ) ) {
+				continue;
+			}
+			$w = (int) ( $out['width'] ?? 0 );
+			if ( 1200 === $w ) {
+				$urls['desktop'] = get_theme_file_uri( 'assets/img/' . $out['path'] );
+				break;
+			}
+		}
+	}
+	return $urls;
+}
+
+/**
+ * LCP image preload URLs for the current request (inner hero or journal single).
+ *
+ * @return array{mobile?: string, desktop?: string, mobile_type?: string, desktop_type?: string}
+ */
+function ovents_lcp_preload_urls_for_request() {
+	if ( is_singular( 'post' ) ) {
+		return ovents_journal_post_hero_preload_urls( (int) get_queried_object_id() );
+	}
+	if ( ! is_page() ) {
+		return array();
+	}
+	$slug = get_post_field( 'post_name', get_queried_object_id() );
+	if ( ! $slug || ! function_exists( 'ovents_inner_hero_manifest_name' ) ) {
+		return array();
+	}
+	$name = ovents_inner_hero_manifest_name( (string) $slug );
+	if ( '' === $name ) {
+		return array();
+	}
+	$urls = ovents_manifest_hero_preload_urls( $name );
+	$out  = array();
+	if ( ! empty( $urls['mobile'] ) ) {
+		$out['mobile']      = $urls['mobile'];
+		$out['mobile_type'] = 'image/webp';
+	}
+	if ( ! empty( $urls['desktop'] ) ) {
+		$out['desktop']      = $urls['desktop'];
+		$out['desktop_type'] = 'image/webp';
+	}
+	return $out;
+}
+
+/**
+ * Preload URLs for journal single featured image (768 mobile / 1024 desktop when available).
+ *
+ * @param int $post_id Post ID.
+ * @return array{mobile?: string, desktop?: string, mobile_type?: string, desktop_type?: string}
+ */
+function ovents_journal_post_hero_preload_urls( $post_id ) {
+	$post_id = (int) $post_id;
+	$thumb_id = $post_id > 0 ? (int) get_post_thumbnail_id( $post_id ) : 0;
+	if ( $thumb_id <= 0 ) {
+		return array();
+	}
+	$sizes = array(
+		'mobile'  => 'ovents-journal-768',
+		'desktop' => 'ovents-journal-1024',
+	);
+	$out   = array();
+	foreach ( $sizes as $key => $size ) {
+		$url = wp_get_attachment_image_url( $thumb_id, $size );
+		if ( ! $url ) {
+			$url = wp_get_attachment_image_url( $thumb_id, 'medium_large' );
+			if ( 'desktop' === $key ) {
+				$url = wp_get_attachment_image_url( $thumb_id, 'large' ) ?: $url;
+			}
+		}
+		if ( $url ) {
+			$out[ $key ]       = $url;
+			$out[ $key . '_type' ] = false !== strpos( $url, '.webp' ) ? 'image/webp' : 'image/jpeg';
+		}
+	}
+	return $out;
+}
+
+/**
+ * Featured image for journal / post inner hero with srcset.
+ *
+ * @param int   $post_id Post ID.
+ * @param array $args    img_class, fetchpriority.
+ */
+function ovents_render_journal_post_hero_image( $post_id, $args = array() ) {
+	$post_id  = (int) $post_id;
+	$thumb_id = $post_id > 0 ? (int) get_post_thumbnail_id( $post_id ) : 0;
+	if ( $thumb_id <= 0 ) {
+		return false;
+	}
+	$args = wp_parse_args(
+		$args,
+		array(
+			'img_class'     => 'inner-hero__bg',
+			'fetchpriority' => 'high',
+		)
+	);
+	echo wp_get_attachment_image(
+		$thumb_id,
+		'ovents-journal-1024',
+		false,
+		array(
+			'class'          => (string) $args['img_class'],
+			'loading'        => 'eager',
+			'decoding'       => 'async',
+			'fetchpriority'  => (string) $args['fetchpriority'],
+			'sizes'          => '100vw',
+		)
+	);
+	return true;
 }
 
 /**
