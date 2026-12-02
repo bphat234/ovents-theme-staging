@@ -21,6 +21,11 @@ function ovents_legacy_redirect_map() {
 		'/services-1-2-1' => 'https://ovents.co.uk/parties/',
 		'/testimonials'   => 'https://ovents.co.uk/about/',
 		'/post/streamlining-corporate-event-planning-in-london-with-professional-event-coordination-london' => 'https://ovents.co.uk/full-planning-vs-partial-planning-vs-on-the-day-coordination/',
+		'/post/creating-unforgettable-luxury-events-in-london-mastering-luxury-event-planning-london'         => 'https://ovents.co.uk/luxury-event-planning-london/',
+		'/post/crafting-flawless-luxury-events-in-the-uk-exclusive-event-planning-uk'                         => 'https://ovents.co.uk/luxury-event-planning-london/',
+		'/post/elevating-events-through-luxury-management-premium-event-management-insights'                  => 'https://ovents.co.uk/luxury-event-planning-london/',
+		'/post/luxury-event-management-tailored-to-london'                                                    => 'https://ovents.co.uk/luxury-event-planning-london/',
+		'/post/why-hiring-an-event-planner-in-london-and-the-southeast-is-essential-for-elevating-your-event' => 'https://ovents.co.uk/hiring-corporate-event-planner-london/',
 	);
 }
 
