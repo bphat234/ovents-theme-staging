@@ -20,8 +20,8 @@ function ovents_journal_seo_config() {
 			'focus_keyword' => 'wedding planner cost',
 		),
 		'full-planning-vs-partial-planning-vs-on-the-day-coordination' => array(
-			'title'         => 'Full planning vs partial planning | Ovents',
-			'description'   => 'Full planning vs partial planning vs on-the-day coordination, so you can choose the right level of support.',
+			'title'         => 'Full, partial or on-the-day wedding planning | Ovents',
+			'description'   => 'What a partial wedding planner, full planning and on-the-day coordination each cover, how they differ, and five questions to help you choose the right level.',
 			'focus_keyword' => 'full planning vs partial planning',
 		),
 		'how-to-choose-a-wedding-planner-london'                       => array(
@@ -30,19 +30,19 @@ function ovents_journal_seo_config() {
 			'focus_keyword' => 'choose a wedding planner',
 		),
 		'corporate-event-planning-checklist'                           => array(
-			'title'         => 'Corporate Event Planning Checklist London | Ovents',
-			'description'   => 'A practical corporate event planning checklist for launches, conferences and client events in London and across the UK.',
+			'title'         => '6-month corporate event planning checklist | Ovents',
+			'description'   => 'A month-by-month corporate event planning checklist, from six months out to the follow-up, for conferences, awards dinners, client events and office openings.',
 			'focus_keyword' => 'corporate event planning checklist',
 		),
 		'plan-product-launch-conference-london'                        => array(
-			'title'         => 'Product launch event in London | Ovents',
-			'description'   => 'How to plan a product launch event or conference in London: timelines, suppliers and guest experience.',
+			'title'         => 'Product launch event management in London | Ovents',
+			'description'   => 'How to plan a product launch event in London: event management from the brief, venue and programme to the day, in-house or with a product launch event agency.',
 			'focus_keyword' => 'product launch event',
 			'post_title'    => 'Plan a product launch event in London',
 		),
 		'milestone-birthday-party-ideas'                               => array(
-			'title'         => 'Milestone Birthday Party Ideas London | Ovents',
-			'description'   => 'Milestone birthday party ideas and planning tips for 21st, 30th, 40th or 50th celebrations, from venues to guest flow.',
+			'title'         => 'Milestone birthday party ideas: 18th to 70th | Ovents',
+			'description'   => 'Milestone birthday party ideas and a simple plan for 18th, 21st, 30th, 40th, 50th, 60th and 70th celebrations, from the venue and guest list to the day itself.',
 			'focus_keyword' => 'milestone birthday party ideas',
 		),
 		'wedding-party-entertainment-ideas'                            => array(
