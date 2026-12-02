@@ -43,7 +43,19 @@ function ovents_breadcrumb_trail() {
 			'label' => 'The Ovents Journal',
 			'url'   => home_url( '/blog/' ),
 		);
-		$items[] = array( 'label' => get_the_title() );
+		$cats = get_the_category();
+		if ( $cats ) {
+			foreach ( $cats as $cat ) {
+				if ( 'uncategorized' === $cat->slug ) {
+					continue;
+				}
+				$items[] = array(
+					'label' => $cat->name,
+					'url'   => get_category_link( $cat ),
+				);
+				break;
+			}
+		}
 	}
 
 	if ( is_singular( 'page' ) ) {

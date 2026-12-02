@@ -26,11 +26,12 @@ function ovents_ga4_measurement_id() {
 add_action(
 	'wp_enqueue_scripts',
 	function () {
+		list( $consent_uri, $consent_ver ) = ovents_theme_script_asset( 'assets/js/consent' );
 		wp_enqueue_script(
 			'ovents-consent',
-			get_theme_file_uri( 'assets/js/consent.js' ),
+			$consent_uri,
 			array(),
-			OVENTS_VERSION,
+			$consent_ver,
 			array(
 				'in_footer' => true,
 				'strategy'  => 'defer',
@@ -45,26 +46,4 @@ add_action(
 		);
 	},
 	5
-);
-
-/**
- * Push generate_lead after successful enquiry redirect.
- */
-add_action(
-	'wp_footer',
-	function () {
-		if ( ! is_page( 'contact' ) || ! isset( $_GET['enquiry'] ) || 'thanks' !== $_GET['enquiry'] ) {
-			return;
-		}
-		if ( ! ovents_ga4_measurement_id() ) {
-			return;
-		}
-		?>
-		<script>
-		window.dataLayer = window.dataLayer || [];
-		window.dataLayer.push({ event: 'generate_lead', lead_type: 'enquiry_form' });
-		</script>
-		<?php
-	},
-	20
 );

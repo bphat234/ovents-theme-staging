@@ -69,8 +69,6 @@ function ovents_get_inner_hero_args( $args = array() ) {
 	}
 
 	if ( is_singular( 'post' ) ) {
-		$cats    = get_the_category();
-		$thumb    = get_the_post_thumbnail_url( get_queried_object_id(), 'full' );
 		$defaults = array_merge(
 			$defaults,
 			array(
@@ -78,8 +76,8 @@ function ovents_get_inner_hero_args( $args = array() ) {
 				'title'      => get_the_title(),
 				'lead'       => wp_strip_all_tags( get_the_excerpt() ),
 				'image'      => 'intro.jpg',
-				'image_name' => $thumb ? '' : 'intro',
-				'image_url'  => $thumb ? $thumb : '',
+				'image_name' => has_post_thumbnail() ? '' : 'intro',
+				'image_url'  => '',
 				'show_ctas'  => false,
 			)
 		);
@@ -87,6 +85,9 @@ function ovents_get_inner_hero_args( $args = array() ) {
 
 	if ( is_category() ) {
 		$term = get_queried_object();
+		$lead = function_exists( 'ovents_journal_category_hero_lead' )
+			? ovents_journal_category_hero_lead( $term instanceof WP_Term ? $term : null )
+			: '';
 		$defaults = array_merge(
 			$defaults,
 			array(
@@ -94,7 +95,7 @@ function ovents_get_inner_hero_args( $args = array() ) {
 				'title'      => $term instanceof WP_Term ? $term->name : 'Journal',
 				'image'      => 'intro.jpg',
 				'image_name' => 'intro',
-				'lead'       => 'Articles in this category.',
+				'lead'       => $lead,
 				'show_ctas'  => false,
 			)
 		);

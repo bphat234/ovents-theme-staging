@@ -23,8 +23,22 @@ $recent  = get_posts(
 		'exclude'     => $exclude,
 	)
 );
+$toc     = get_query_var( 'ovents_journal_toc', array() );
+if ( ! is_array( $toc ) ) {
+	$toc = array();
+}
 ?>
 <aside class="journal-aside" aria-label="<?php esc_attr_e( 'Journal sidebar', 'ovents' ); ?>">
+	<?php if ( $toc ) : ?>
+		<section class="journal-aside__panel journal-aside__toc" aria-labelledby="journal-aside-toc-heading">
+			<h2 id="journal-aside-toc-heading"><?php esc_html_e( 'On this page', 'ovents' ); ?></h2>
+			<ol class="journal-toc__list journal-toc__list--aside">
+				<?php foreach ( $toc as $item ) : ?>
+					<li><a href="<?php echo esc_url( '#' . $item['id'] ); ?>"><?php echo esc_html( $item['text'] ); ?></a></li>
+				<?php endforeach; ?>
+			</ol>
+		</section>
+	<?php endif; ?>
 	<section class="journal-aside__panel">
 		<h2><?php esc_html_e( 'Categories', 'ovents' ); ?></h2>
 		<ul class="journal-aside__list">

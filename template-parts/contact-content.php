@@ -13,7 +13,7 @@ get_template_part( 'template-parts/inner', 'hero' );
 <section id="page-content" class="section section--inner section--contact" aria-labelledby="contact-intro-heading">
 	<div class="wrap inner-split inner-split--contact">
 		<aside class="inner-split__copy content-prose contact-sidebar" aria-label="<?php esc_attr_e( 'Contact options and process', 'ovents' ); ?>">
-			<h2 id="contact-intro-heading"><?php esc_html_e( 'A luxury event planner in London, ready when you are.', 'ovents' ); ?></h2>
+			<h2 id="contact-intro-heading"><?php esc_html_e( 'A London event planner, ready when you are.', 'ovents' ); ?></h2>
 			<p class="contact-response-note"><?php esc_html_e( 'We reply within one to two business days.', 'ovents' ); ?></p>
 
 			<div class="contact-channels">

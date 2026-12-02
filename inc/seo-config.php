@@ -10,6 +10,38 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
+ * Plain-text Rank Math meta: decode HTML entities so & is not stored as &amp;.
+ *
+ * @param string $value Config or meta string.
+ * @return string
+ */
+function ovents_rank_math_plain_meta_string( $value ) {
+	$value = (string) $value;
+	if ( '' === $value ) {
+		return '';
+	}
+	$decoded = $value;
+	for ( $i = 0; $i < 3; $i++ ) {
+		$next = html_entity_decode( $decoded, ENT_QUOTES | ENT_HTML5, 'UTF-8' );
+		if ( $next === $decoded ) {
+			break;
+		}
+		$decoded = $next;
+	}
+	return $decoded;
+}
+
+/**
+ * Whether a string looks like it stores HTML entities (should not be in SEO config).
+ *
+ * @param string $value Plain string.
+ * @return bool
+ */
+function ovents_seo_string_has_html_entities( $value ) {
+	return (bool) preg_match( '/&(amp|#\\d+|#x[0-9a-f]+);/i', (string) $value );
+}
+
+/**
  * SEO config keyed by page slug (front page uses "home").
  *
  * @return array<string, array{title: string, description: string, h1?: string, focus_keyword?: string}>
@@ -17,10 +49,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 function ovents_seo_config() {
 	return array(
 		'home'             => array(
-			'title'          => 'Luxury Event Planner London & the UK | Ovents',
-			'description'    => 'Luxury event planner London: planning and coordination across the UK. Weddings, parties and corporate events, planned so you can be present.',
-			'h1'             => 'Luxury wedding and event planners in London',
-			'focus_keyword'  => 'luxury event planner London',
+			'title'          => 'Event Planner London & the UK | Ovents',
+			'description'    => 'Event planner London: planning and coordination across the UK. Weddings, parties and corporate events, planned so you can be present.',
+			'og_description' => 'Event planning and coordination in London and across the UK. Weddings, parties and corporate events, planned so you can be present.',
+			'og_image_alt'   => 'Wedding celebration in a pavilion, planned by Ovents',
+			'h1'             => 'Calm, flawless event planning and coordination across the UK',
+			'focus_keyword'  => 'event planner London',
 		),
 		'weddings'         => array(
 			'title'          => 'Luxury Wedding Planner London & UK | Ovents',
@@ -41,14 +75,19 @@ function ovents_seo_config() {
 			'focus_keyword'  => 'private party planner London',
 		),
 		'about'            => array(
-			'title'          => 'Luxury event planners in London | Ovents',
-			'description'    => 'Meet Titilope Fagbore and the Ovents team, luxury event planners in London, working across the UK.',
-			'h1'             => 'Luxury event planners in London',
-			'focus_keyword'  => 'luxury event planners in London',
+			'title'          => 'About Ovents | Event planners in London',
+			'og_title'         => 'About Ovents | Event Planners in London',
+			'description'    => 'Meet Titilope Fagbore and the Ovents team, event planners in London, working across the UK.',
+			'og_description' => 'Meet Titilope Fagbore and the Ovents team, wedding and event planners in London, working across the UK.',
+			'og_image_alt'   => 'The Ovents team, event planners in London',
+			'h1'             => 'Event planners in London',
+			'focus_keyword'  => 'event planners in London',
 		),
 		'contact'          => array(
 			'title'          => 'Contact event planner London | Ovents',
 			'description'    => 'Contact event planner London about a wedding, corporate event or private celebration. Get in touch with Ovents.',
+			'og_title'       => 'Contact Ovents | Event Planner London',
+			'og_description' => 'Planning a wedding, corporate event or private celebration? Get in touch with Ovents, an event planner in London.',
 			'h1'             => 'Let’s plan your event',
 			'focus_keyword'  => 'contact event planner London',
 		),
@@ -59,14 +98,15 @@ function ovents_seo_config() {
 			'focus_keyword'  => 'event planning FAQs',
 		),
 		'portfolio'        => array(
-			'title'          => 'Luxury Event Portfolio London | Ovents',
-			'description'    => 'Luxury event portfolio London: selected weddings, private celebrations and events planned by Ovents, working across the UK.',
+			'title'          => 'Event Portfolio London | Ovents',
+			'description'    => 'Selected weddings, private celebrations and events planned by Ovents, working across the UK.',
 			'h1'             => 'Selected celebrations',
-			'focus_keyword'  => 'luxury event portfolio London',
+			'focus_keyword'  => 'event portfolio London',
 		),
 		'blog'             => array(
 			'title'          => 'London wedding and event planning journal | Ovents',
-			'description'    => 'The London wedding and event planning journal: practical guides from Ovents, luxury event planners serving clients across the UK.',
+			'description'    => 'The London wedding and event planning journal: practical guides from Ovents, event planners serving clients across the UK.',
+			'og_description' => 'Practical wedding, corporate event and private party planning guides from Ovents, event planners in London serving clients across the UK.',
 			'h1'             => 'The Ovents Journal',
 			'focus_keyword'  => 'London wedding and event planning journal',
 		),
@@ -117,6 +157,46 @@ function ovents_seo_title_contains_focus_keyword( $title, $keyword ) {
 }
 
 /**
+ * Whether meta description contains the focus keyword.
+ */
+function ovents_seo_description_contains_focus_keyword( $description, $keyword ) {
+	return ovents_seo_title_contains_focus_keyword( $description, $keyword );
+}
+
+/**
+ * Whether plain content includes the keyword in the first ~10% (min 200 chars).
+ */
+/**
+ * WordPress post title for Rank Math (must contain focus_keyword).
+ *
+ * @param array<string, mixed> $row SEO config row.
+ * @return string
+ */
+function ovents_rank_math_post_title_for_row( array $row ) {
+	if ( ! empty( $row['post_title'] ) ) {
+		return (string) $row['post_title'];
+	}
+	if ( ! empty( $row['title'] ) ) {
+		return (string) preg_replace( '/\s*\|\s*Ovents\s*$/u', '', (string) $row['title'] );
+	}
+	return '';
+}
+
+function ovents_seo_content_has_keyword_in_intro( $html, $keyword ) {
+	$plain = strtolower( preg_replace( '/\s+/u', ' ', trim( wp_strip_all_tags( (string) $html ) ) ) );
+	if ( '' === $plain ) {
+		return false;
+	}
+	$keyword = strtolower( preg_replace( '/\s+/u', ' ', trim( (string) $keyword ) ) );
+	if ( '' === $keyword ) {
+		return true;
+	}
+	$window = (int) max( 200, strlen( $plain ) * 0.1 );
+	$intro  = substr( $plain, 0, $window );
+	return false !== strpos( $intro, $keyword );
+}
+
+/**
  * Ensure SEO title contains focus_keyword when both are set.
  *
  * @param array<string, mixed> $row title, description, focus_keyword, etc.
@@ -151,7 +231,7 @@ function ovents_seo_for_request() {
 			} else {
 				$description = sprintf(
 					/* translators: %s: category name */
-					__( 'Journal articles about %s from Ovents, luxury event planners in London serving clients across the United Kingdom.', 'ovents' ),
+					__( 'Journal articles about %s from Ovents, event planners in London serving clients across the United Kingdom.', 'ovents' ),
 					$term->name
 				);
 			}

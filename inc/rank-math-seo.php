@@ -10,7 +10,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 require_once get_template_directory() . '/inc/journal-seo-config.php';
+require_once get_template_directory() . '/inc/journal-seo-content.php';
 require_once get_template_directory() . '/inc/portfolio-seo-config.php';
+require_once get_template_directory() . '/inc/page-seo-content.php';
 
 /**
  * Whether a schema @type value includes a given type.
@@ -166,6 +168,35 @@ function ovents_seo_config_page_id( $slug ) {
  * @param int                  $post_id Post ID.
  * @param array<string, mixed> $row     title, description, focus_keyword (optional empty to clear).
  */
+/**
+ * Ensure WordPress post_title contains the primary focus keyword (Rank Math admin check).
+ *
+ * @param int                  $post_id Post ID.
+ * @param array<string, mixed> $row     SEO row.
+ */
+function ovents_rank_math_sync_post_title( $post_id, $row ) {
+	$post_id = (int) $post_id;
+	if ( $post_id <= 0 || ! is_array( $row ) || empty( $row['focus_keyword'] ) ) {
+		return;
+	}
+	$current = (string) get_post_field( 'post_title', $post_id );
+	if ( ovents_seo_title_contains_focus_keyword( $current, $row['focus_keyword'] ) ) {
+		return;
+	}
+	$new = function_exists( 'ovents_rank_math_post_title_for_row' ) ? ovents_rank_math_post_title_for_row( $row ) : '';
+	if ( '' === $new || ! ovents_seo_title_contains_focus_keyword( $new, $row['focus_keyword'] ) ) {
+		return;
+	}
+	if ( $new !== $current ) {
+		wp_update_post(
+			array(
+				'ID'         => $post_id,
+				'post_title' => function_exists( 'ovents_rank_math_plain_meta_string' ) ? ovents_rank_math_plain_meta_string( $new ) : $new,
+			)
+		);
+	}
+}
+
 function ovents_rank_math_apply_seo_row( $post_id, $row ) {
 	$post_id = (int) $post_id;
 	if ( $post_id <= 0 || ! is_array( $row ) ) {
@@ -181,20 +212,125 @@ function ovents_rank_math_apply_seo_row( $post_id, $row ) {
 			return;
 		}
 	}
+	$plain = static function ( $text ) {
+		return function_exists( 'ovents_rank_math_plain_meta_string' )
+			? ovents_rank_math_plain_meta_string( $text )
+			: (string) $text;
+	};
+
 	if ( ! empty( $row['title'] ) ) {
-		update_post_meta( $post_id, 'rank_math_title', $row['title'] );
+		update_post_meta( $post_id, 'rank_math_title', $plain( $row['title'] ) );
 	}
 	if ( ! empty( $row['description'] ) ) {
-		update_post_meta( $post_id, 'rank_math_description', $row['description'] );
+		update_post_meta( $post_id, 'rank_math_description', $plain( $row['description'] ) );
+	}
+	$og_title = ! empty( $row['og_title'] ) ? (string) $row['og_title'] : ( ! empty( $row['title'] ) ? (string) $row['title'] : '' );
+	if ( '' !== $og_title ) {
+		$og_title = $plain( $og_title );
+		update_post_meta( $post_id, 'rank_math_facebook_title', $og_title );
+		update_post_meta( $post_id, 'rank_math_twitter_title', $og_title );
+	}
+	$og_description = ! empty( $row['og_description'] ) ? (string) $row['og_description'] : ( ! empty( $row['description'] ) ? (string) $row['description'] : '' );
+	if ( '' !== $og_description ) {
+		$og_description = $plain( $og_description );
+		update_post_meta( $post_id, 'rank_math_facebook_description', $og_description );
+		update_post_meta( $post_id, 'rank_math_twitter_description', $og_description );
+	}
+	if ( ! empty( $row['og_image_alt'] ) ) {
+		update_post_meta( $post_id, 'rank_math_facebook_image_alt', $plain( $row['og_image_alt'] ) );
 	}
 	if ( ! empty( $row['focus_keyword'] ) ) {
-		$keywords = (string) $row['focus_keyword'];
+		$keywords = $plain( $row['focus_keyword'] );
 		if ( ! empty( $row['focus_keyword_secondary'] ) ) {
-			$keywords .= ', ' . $row['focus_keyword_secondary'];
+			$keywords .= ', ' . $plain( $row['focus_keyword_secondary'] );
 		}
 		update_post_meta( $post_id, 'rank_math_focus_keyword', $keywords );
 	} elseif ( array_key_exists( 'focus_keyword', $row ) && '' === $row['focus_keyword'] ) {
 		delete_post_meta( $post_id, 'rank_math_focus_keyword' );
+	}
+}
+
+/**
+ * Prepend journal intro HTML when focus keyword is missing near the start.
+ *
+ * @param int    $post_id Post ID.
+ * @param string $slug    Post slug.
+ * @param string $keyword Focus keyword.
+ */
+function ovents_rank_math_sync_journal_content( $post_id, $slug, $keyword ) {
+	$post_id = (int) $post_id;
+	if ( $post_id <= 0 || '' === trim( (string) $keyword ) ) {
+		return;
+	}
+	$content = (string) get_post_field( 'post_content', $post_id );
+	if ( ovents_seo_content_has_keyword_in_intro( $content, $keyword ) ) {
+		return;
+	}
+	$map   = function_exists( 'ovents_journal_seo_intro_map' ) ? ovents_journal_seo_intro_map() : array();
+	$intro = isset( $map[ $slug ] ) ? $map[ $slug ] : '';
+	if ( '' === $intro ) {
+		$intro = '<p>' . esc_html( $keyword ) . ' — practical planning guidance from Ovents.</p>';
+	}
+	wp_update_post(
+		array(
+			'ID'           => $post_id,
+			'post_content' => $intro . "\n\n" . $content,
+		)
+	);
+}
+
+/**
+ * Sync portfolio editor body and intro meta for Rank Math.
+ *
+ * @param int                  $post_id Portfolio post ID.
+ * @param array<string, mixed> $row     SEO row from config.
+ */
+function ovents_rank_math_sync_portfolio_content( $post_id, $row ) {
+	$post_id = (int) $post_id;
+	if ( $post_id <= 0 || ! is_array( $row ) ) {
+		return;
+	}
+	if ( ! empty( $row['content'] ) ) {
+		wp_update_post(
+			array(
+				'ID'           => $post_id,
+				'post_content' => (string) $row['content'],
+			)
+		);
+	}
+	if ( ! empty( $row['intro'] ) ) {
+		$existing = trim( (string) get_post_meta( $post_id, '_ovents_intro', true ) );
+		if ( '' === $existing || ( function_exists( 'ovents_portfolio_intro_is_placeholder' ) && ovents_portfolio_intro_is_placeholder( $existing ) ) ) {
+			update_post_meta( $post_id, '_ovents_intro', (string) $row['intro'] );
+		}
+	}
+	if ( ! empty( $row['description'] ) ) {
+		$meta_desc = trim( (string) get_post_meta( $post_id, '_ovents_meta_desc', true ) );
+		if ( '' === $meta_desc ) {
+			update_post_meta( $post_id, '_ovents_meta_desc', (string) $row['description'] );
+		}
+	}
+}
+
+/**
+ * Sync marketing page editor titles and SEO body HTML.
+ */
+function ovents_rank_math_sync_page_editor_content() {
+	$titles  = function_exists( 'ovents_page_seo_post_titles' ) ? ovents_page_seo_post_titles() : array();
+	$content = function_exists( 'ovents_page_seo_content_map' ) ? ovents_page_seo_content_map() : array();
+	foreach ( $content as $slug => $html ) {
+		$page_id = ovents_page_seo_page_id( $slug );
+		if ( $page_id <= 0 ) {
+			continue;
+		}
+		$payload = array(
+			'ID'           => $page_id,
+			'post_content' => $html,
+		);
+		if ( ! empty( $titles[ $slug ] ) ) {
+			$payload['post_title'] = $titles[ $slug ];
+		}
+		wp_update_post( $payload );
 	}
 }
 
@@ -211,13 +347,19 @@ function ovents_sync_rank_math_page_meta() {
 	if ( ! function_exists( 'ovents_rank_math_active' ) || ! ovents_rank_math_active() ) {
 		return;
 	}
-	$flag = 'ovents_rank_math_sync_' . OVENTS_VERSION;
-	if ( get_option( $flag, false ) ) {
+	$flag       = 'ovents_rank_math_sync_' . OVENTS_VERSION;
+	$plain_flag = $flag . '_plain_meta';
+	if ( get_option( $plain_flag, false ) ) {
 		return;
 	}
 
+	ovents_rank_math_sync_page_editor_content();
+
 	foreach ( ovents_seo_config() as $slug => $row ) {
 		$page_id = ovents_seo_config_page_id( $slug );
+		if ( 'home' === $slug ) {
+			$page_id = ovents_page_seo_page_id( 'home' );
+		}
 		if ( $page_id <= 0 ) {
 			continue;
 		}
@@ -242,7 +384,10 @@ function ovents_sync_rank_math_page_meta() {
 		if ( ! isset( $journal_map[ $post->post_name ] ) ) {
 			continue;
 		}
-		ovents_rank_math_apply_seo_row( (int) $post->ID, $journal_map[ $post->post_name ] );
+		$row = $journal_map[ $post->post_name ];
+		ovents_rank_math_apply_seo_row( (int) $post->ID, $row );
+		ovents_rank_math_sync_post_title( (int) $post->ID, $row );
+		ovents_rank_math_sync_journal_content( (int) $post->ID, $post->post_name, $row['focus_keyword'] ?? '' );
 	}
 
 	if ( defined( 'OVENTS_PORTFOLIO_CPT' ) ) {
@@ -263,11 +408,15 @@ function ovents_sync_rank_math_page_meta() {
 			if ( ! isset( $portfolio_map[ $post->post_name ] ) ) {
 				continue;
 			}
-			ovents_rank_math_apply_seo_row( (int) $post->ID, $portfolio_map[ $post->post_name ] );
+			$row = $portfolio_map[ $post->post_name ];
+			ovents_rank_math_apply_seo_row( (int) $post->ID, $row );
+			ovents_rank_math_sync_post_title( (int) $post->ID, $row );
+			ovents_rank_math_sync_portfolio_content( (int) $post->ID, $row );
 		}
 	}
 
 	update_option( $flag, 1 );
+	update_option( $plain_flag, 1 );
 }
 
 add_action( 'template_redirect', 'ovents_redirect_www_to_apex', 0 );

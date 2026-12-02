@@ -112,9 +112,9 @@
         "path": "hero-erica-samuel-bridge-800.webp",
         "width": 800,
         "height": 446,
-        "bytes": 73664,
+        "bytes": 54348,
         "format": "webp",
-        "quality": 78,
+        "quality": 66,
         "role": "mobile"
       },
       {
@@ -167,6 +167,15 @@
     "notes": "About page hero. D07 / 8 (1 of 2).jpg, Canon EOS 5D Mark II, 26 Oct 2019. This is a close tablescape, not a wide vineyard view.",
     "outputs": [
       {
+        "path": "hero-outdoor-tablescape-800.webp",
+        "width": 800,
+        "height": 446,
+        "bytes": 50868,
+        "format": "webp",
+        "quality": 78,
+        "role": "mobile"
+      },
+      {
         "path": "hero-outdoor-tablescape-2400.webp",
         "width": 2400,
         "height": 1339,
@@ -207,6 +216,15 @@
     "folder": "",
     "notes": "Parties page hero. Horizontal crop of the live-site balloon installation (L30). Portrait original, so this crop keeps the sign and the densest balloons.",
     "outputs": [
+      {
+        "path": "hero-balloon-celebration-800.webp",
+        "width": 800,
+        "height": 446,
+        "bytes": 43154,
+        "format": "webp",
+        "quality": 78,
+        "role": "mobile"
+      },
       {
         "path": "hero-balloon-celebration-2400.webp",
         "width": 2400,
@@ -289,6 +307,15 @@
     "folder": "",
     "notes": "Portfolio page hero. D23 / ERICA & SAMUEL-565.jpg, 13 Sep 2018.",
     "outputs": [
+      {
+        "path": "hero-erica-samuel-sweetheart-table-800.webp",
+        "width": 800,
+        "height": 446,
+        "bytes": 30858,
+        "format": "webp",
+        "quality": 78,
+        "role": "mobile"
+      },
       {
         "path": "hero-erica-samuel-sweetheart-table-2400.webp",
         "width": 2400,
@@ -1717,6 +1744,15 @@
     "notes": "Corporate page hero (replaces Vexta conference images). SMH_6228.jpg, also published on the live Wix site as the wide room photograph. Signs for The Planner\u2019s Table are visible above the table. Do not invent a venue name or a headcount.",
     "outputs": [
       {
+        "path": "hero-planners-table-lunch-learn-800.webp",
+        "width": 800,
+        "height": 446,
+        "bytes": 34950,
+        "format": "webp",
+        "quality": 78,
+        "role": "mobile"
+      },
+      {
         "path": "hero-planners-table-lunch-learn-2400.webp",
         "width": 2400,
         "height": 1339,
@@ -1983,6 +2019,15 @@
     "notes": "Contact page hero. D14 / ERICA & SAMUEL-353.jpg, 13 Sep 2018. Recropped to keep the couple prominent (fy=0.58). Previously mis-described as a tablescape.",
     "outputs": [
       {
+        "path": "hero-erica-samuel-vineyard-800.webp",
+        "width": 800,
+        "height": 446,
+        "bytes": 67882,
+        "format": "webp",
+        "quality": 65,
+        "role": "mobile"
+      },
+      {
         "path": "hero-erica-samuel-vineyard-2400.webp",
         "width": 2400,
         "height": 1339,
@@ -2044,7 +2089,7 @@
     "source_file": "assets/img/intro.jpg",
     "aspect": 1.5,
     "object_position": "center center",
-    "alt": "Event planning workspace with notebook and coffee",
+    "alt": "Event planner arranging florals at a reception table",
     "category": "hero",
     "folder": "",
     "notes": "Blog and category archive hero image",
@@ -2077,9 +2122,9 @@
         "path": "intro-800.webp",
         "width": 800,
         "height": 533,
-        "bytes": 84992,
+        "bytes": 55576,
         "format": "webp",
-        "quality": 80
+        "quality": 64
       },
       {
         "path": "intro.jpg",

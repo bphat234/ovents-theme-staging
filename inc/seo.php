@@ -60,6 +60,17 @@ add_filter(
 
 if ( ovents_rank_math_active() ) {
 	add_filter(
+		'rank_math/opengraph/facebook/image_alt',
+		function ( $alt ) {
+			$row = ovents_seo_for_request();
+			if ( is_array( $row ) && ! empty( $row['og_image_alt'] ) ) {
+				return (string) $row['og_image_alt'];
+			}
+			return $alt;
+		},
+		20
+	);
+	add_filter(
 		'rank_math/frontend/title',
 		function ( $title ) {
 			$row = ovents_seo_for_request();
@@ -212,8 +223,10 @@ add_action(
 		$url   = is_front_page() ? ovents_canonical_base() . '/' : get_permalink();
 		$image = ovents_seo_social_image();
 		echo '<meta property="og:type" content="website">' . "\n";
-		echo '<meta property="og:title" content="' . esc_attr( $row['title'] ) . '">' . "\n";
-		echo '<meta property="og:description" content="' . esc_attr( $row['description'] ) . '">' . "\n";
+		$og_title = ! empty( $row['og_title'] ) ? $row['og_title'] : $row['title'];
+		$og_desc  = ! empty( $row['og_description'] ) ? $row['og_description'] : $row['description'];
+		echo '<meta property="og:title" content="' . esc_attr( $og_title ) . '">' . "\n";
+		echo '<meta property="og:description" content="' . esc_attr( $og_desc ) . '">' . "\n";
 		echo '<meta property="og:url" content="' . esc_url( $url ) . '">' . "\n";
 		echo '<meta property="og:image" content="' . esc_url( $image ) . '">' . "\n";
 		echo '<meta property="og:image:width" content="1200">' . "\n";

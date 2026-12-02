@@ -38,6 +38,7 @@ function ovents_journal_seo_config() {
 			'title'         => 'Product launch event in London | Ovents',
 			'description'   => 'How to plan a product launch event or conference in London: timelines, suppliers and guest experience.',
 			'focus_keyword' => 'product launch event',
+			'post_title'    => 'Plan a product launch event in London',
 		),
 		'milestone-birthday-party-ideas'                               => array(
 			'title'         => 'Milestone Birthday Party Ideas London | Ovents',
@@ -47,7 +48,8 @@ function ovents_journal_seo_config() {
 		'wedding-party-entertainment-ideas'                            => array(
 			'title'         => 'Wedding Party Entertainment Ideas UK | Ovents',
 			'description'   => 'Wedding party entertainment ideas that suit your guest list, venue and tone—without overwhelming the day.',
-			'focus_keyword' => 'party entertainment ideas',
+			'focus_keyword' => 'wedding party entertainment ideas',
+			'post_title'    => 'Wedding party entertainment ideas guests love',
 		),
 		'plan-company-awards-dinner-london'                            => array(
 			'title'         => 'Plan a company awards dinner in London | Ovents',
@@ -58,6 +60,26 @@ function ovents_journal_seo_config() {
 			'title'         => 'Choose a private party venue in London | Ovents',
 			'description'   => 'How to choose a private party venue in London: capacity, layout, logistics and questions to ask before you book.',
 			'focus_keyword' => 'choose a private party venue in London',
+		),
+		'london-wedding-guest-logistics'                               => array(
+			'title'         => 'Wedding guest logistics London | Ovents',
+			'description'   => 'Wedding guest logistics London: transport, timings, accommodation and communications so guests move through your day smoothly.',
+			'focus_keyword' => 'wedding guest logistics',
+		),
+		'questions-to-ask-london-wedding-venue'                        => array(
+			'title'         => 'Questions to ask a wedding venue London | Ovents',
+			'description'   => 'Questions to ask a wedding venue in London before you book: capacity, inclusions, suppliers, noise limits and logistics.',
+			'focus_keyword' => 'questions to ask a wedding venue',
+		),
+		'wedding-planner-vs-venue-coordinator'                         => array(
+			'title'         => 'Wedding planner vs venue coordinator | Ovents',
+			'description'   => 'Wedding planner vs venue coordinator explained: who does what, and how both roles keep your London wedding on track.',
+			'focus_keyword' => 'wedding planner vs venue coordinator',
+		),
+		'wedding-planning-timeline-london'                             => array(
+			'title'         => 'Wedding planning timeline London | Ovents',
+			'description'   => 'A wedding planning timeline London couples can follow from 12 months out: bookings, suppliers and the run-up to the day.',
+			'focus_keyword' => 'wedding planning timeline',
 		),
 	);
 }

@@ -44,7 +44,7 @@ add_action(
 			'url'          => ovents_schema_site_url() . '/',
 			'telephone'    => '+44 7447 462409',
 			'email'        => 'info@ovents.co.uk',
-			'description'  => 'Luxury wedding, corporate and private party planning and coordination from London across the United Kingdom.',
+			'description'  => 'Wedding, corporate and private party planning and coordination from London across the United Kingdom.',
 			'image'        => ovents_default_og_image_url(),
 			'address'      => array(
 				'@type'           => 'PostalAddress',

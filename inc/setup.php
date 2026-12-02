@@ -200,6 +200,22 @@ function ovents_journal_curated_slugs() {
 		'plan-product-launch-conference-london',
 		'milestone-birthday-party-ideas',
 		'wedding-party-entertainment-ideas',
+		'plan-company-awards-dinner-london',
+		'choose-private-party-venue-london',
+	);
+}
+
+/**
+ * Published legacy Journal posts kept on the site (not trashed by prune).
+ *
+ * @return list<string>
+ */
+function ovents_journal_legacy_keep_slugs() {
+	return array(
+		'london-wedding-guest-logistics',
+		'questions-to-ask-london-wedding-venue',
+		'wedding-planner-vs-venue-coordinator',
+		'wedding-planning-timeline-london',
 	);
 }
 
@@ -238,8 +254,7 @@ function ovents_wix_journal_slugs() {
  * Trash legacy Wix AI posts and anything that is not an allowed curated Journal draft.
  */
 function ovents_journal_prune_posts() {
-	$allowed = ovents_journal_curated_slugs();
-	$retire  = array_merge(
+	$retire = array_merge(
 		ovents_wix_journal_slugs(),
 		array(
 			'when-to-book-a-wedding-planner',
@@ -262,15 +277,7 @@ function ovents_journal_prune_posts() {
 	foreach ( $ids as $post_id ) {
 		$post_id = (int) $post_id;
 		$slug    = (string) get_post_field( 'post_name', $post_id );
-		if ( in_array( $slug, $allowed, true ) ) {
-			if ( 'publish' === get_post_status( $post_id ) ) {
-				wp_update_post(
-					array(
-						'ID'          => $post_id,
-						'post_status' => 'draft',
-					)
-				);
-			}
+		if ( ! in_array( $slug, $retire, true ) ) {
 			continue;
 		}
 		wp_trash_post( $post_id );
@@ -288,7 +295,7 @@ function ovents_journal_prune_posts() {
  */
 function ovents_seed_posts() {
 	ovents_journal_prune_posts();
-	update_option( 'posts_per_page', 9 );
+	update_option( 'posts_per_page', 13 );
 }
 
 /**

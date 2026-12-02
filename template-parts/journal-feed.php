@@ -15,7 +15,17 @@ $terms = get_categories(
 		'orderby'    => 'name',
 	)
 );
+
+$featured_id = 0;
+if ( ! is_paged() && function_exists( 'ovents_journal_featured_post' ) ) {
+	$cat_id      = is_category() ? (int) get_queried_object_id() : 0;
+	$featured    = ovents_journal_featured_post( $cat_id );
+	$featured_id = $featured instanceof WP_Post ? (int) $featured->ID : 0;
+}
 ?>
+<?php if ( $featured_id ) : ?>
+	<?php get_template_part( 'template-parts/journal', 'featured' ); ?>
+<?php endif; ?>
 <nav class="journal-cats" aria-label="<?php esc_attr_e( 'Journal categories', 'ovents' ); ?>">
 	<a class="<?php echo is_home() ? 'is-current' : ''; ?>" href="<?php echo esc_url( $journal_url ); ?>"><?php esc_html_e( 'All', 'ovents' ); ?></a>
 	<?php foreach ( $terms as $term ) : ?>
@@ -28,38 +38,10 @@ $terms = get_categories(
 		<?php
 		while ( have_posts() ) {
 			the_post();
-			$cats = get_the_category();
-			?>
-			<article <?php post_class( 'journal-card' ); ?>>
-				<a class="journal-card__media" href="<?php the_permalink(); ?>">
-					<?php
-					if ( has_post_thumbnail() ) {
-						the_post_thumbnail( 'medium_large', array( 'alt' => the_title_attribute( array( 'echo' => false ) ) ) );
-					}
-					?>
-				</a>
-				<div class="journal-card__body">
-					<p class="journal-card__meta">
-						<?php
-						$labels = array();
-						foreach ( $cats as $cat ) {
-							if ( 'uncategorized' === $cat->slug ) {
-								continue;
-							}
-							$labels[] = esc_html( $cat->name );
-						}
-						if ( $labels ) {
-							echo '<span>' . implode( ' · ', $labels ) . '</span><span aria-hidden="true"> · </span>';
-						}
-						?>
-						<time datetime="<?php echo esc_attr( get_the_date( 'c' ) ); ?>"><?php echo esc_html( get_the_date() ); ?></time>
-					</p>
-					<h2><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h2>
-					<p><?php echo esc_html( wp_trim_words( get_the_excerpt(), 28 ) ); ?></p>
-					<a class="link-explore" href="<?php the_permalink(); ?>"><?php esc_html_e( 'Read', 'ovents' ); ?></a>
-				</div>
-			</article>
-			<?php
+			if ( $featured_id && (int) get_the_ID() === $featured_id && ! is_paged() ) {
+				continue;
+			}
+			ovents_journal_render_card( get_post() );
 		}
 		?>
 	</div>
