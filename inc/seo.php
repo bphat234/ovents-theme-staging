@@ -79,6 +79,22 @@ if ( ovents_rank_math_active() ) {
 		20
 	);
 	add_filter(
+		'rank_math/opengraph/facebook/title',
+		function ( $title ) {
+			$row = ovents_seo_for_request();
+			return $row && ! empty( $row['title'] ) ? $row['title'] : $title;
+		},
+		20
+	);
+	add_filter(
+		'rank_math/opengraph/twitter/title',
+		function ( $title ) {
+			$row = ovents_seo_for_request();
+			return $row && ! empty( $row['title'] ) ? $row['title'] : $title;
+		},
+		20
+	);
+	add_filter(
 		'rank_math/frontend/description',
 		function ( $description ) {
 			$row = ovents_seo_for_request();

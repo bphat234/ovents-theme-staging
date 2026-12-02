@@ -202,6 +202,13 @@ function ovents_rank_math_apply_seo_row( $post_id, $row ) {
 	if ( $post_id <= 0 || ! is_array( $row ) ) {
 		return;
 	}
+	$social_title = ! empty( $row['og_title'] )
+		? (string) $row['og_title']
+		: ( ! empty( $row['title'] ) ? (string) $row['title'] : '' );
+	$social_description = ! empty( $row['og_description'] )
+		? (string) $row['og_description']
+		: ( ! empty( $row['description'] ) ? (string) $row['description'] : '' );
+
 	if ( function_exists( 'ovents_rank_math_normalize_seo_row' ) ) {
 		$row = ovents_rank_math_normalize_seo_row( $row );
 	}
@@ -224,15 +231,13 @@ function ovents_rank_math_apply_seo_row( $post_id, $row ) {
 	if ( ! empty( $row['description'] ) ) {
 		update_post_meta( $post_id, 'rank_math_description', $plain( $row['description'] ) );
 	}
-	$og_title = ! empty( $row['og_title'] ) ? (string) $row['og_title'] : ( ! empty( $row['title'] ) ? (string) $row['title'] : '' );
-	if ( '' !== $og_title ) {
-		$og_title = $plain( $og_title );
-		update_post_meta( $post_id, 'rank_math_facebook_title', $og_title );
-		update_post_meta( $post_id, 'rank_math_twitter_title', $og_title );
+	if ( '' !== $social_title ) {
+		$social_title = $plain( $social_title );
+		update_post_meta( $post_id, 'rank_math_facebook_title', $social_title );
+		update_post_meta( $post_id, 'rank_math_twitter_title', $social_title );
 	}
-	$og_description = ! empty( $row['og_description'] ) ? (string) $row['og_description'] : ( ! empty( $row['description'] ) ? (string) $row['description'] : '' );
-	if ( '' !== $og_description ) {
-		$og_description = $plain( $og_description );
+	if ( '' !== $social_description ) {
+		$og_description = $plain( $social_description );
 		update_post_meta( $post_id, 'rank_math_facebook_description', $og_description );
 		update_post_meta( $post_id, 'rank_math_twitter_description', $og_description );
 	}
