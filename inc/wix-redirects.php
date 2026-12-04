@@ -41,6 +41,12 @@ function ovents_wix_redirect_map() {
 		'/post/mastering-corporate-event-planning-in-london-a-corporate-event-coordination-guide' => '/corporate-events/',
 		'/post/why-hiring-an-event-planner-in-london-and-the-southeast-is-essential-for-elevating-your-event' => '/',
 		'/post/creating-unforgettable-luxury-events-in-london-mastering-luxury-event-planning-london' => '/',
+		'/blog-posts-sitemap.xml'   => '/sitemap_index.xml',
+		'/pages-sitemap.xml'        => '/sitemap_index.xml',
+		'/categories-sitemap.xml'   => '/sitemap_index.xml',
+		'/news-sitemap.xml'         => '/sitemap_index.xml',
+		'/sitemap-pages.xml'        => '/sitemap_index.xml',
+		'/sitemap-posts.xml'        => '/sitemap_index.xml',
 	);
 }
 

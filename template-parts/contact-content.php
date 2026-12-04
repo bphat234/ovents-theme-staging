@@ -67,6 +67,30 @@ get_template_part( 'template-parts/inner', 'hero' );
 				</ol>
 			</div>
 
+			<div class="faq contact-faq" aria-labelledby="contact-faq-heading">
+				<h3 id="contact-faq-heading" class="contact-panel__title"><?php esc_html_e( 'Contact questions', 'ovents' ); ?></h3>
+				<details>
+					<summary>How do I contact Ovents?</summary>
+					<p>Use the enquiry form on this page, or email <a href="mailto:info@ovents.co.uk">info@ovents.co.uk</a>. Tell us your event type, date, location and guest numbers if you know them.</p>
+				</details>
+				<details>
+					<summary>What should I include in my enquiry?</summary>
+					<p>Your event type, preferred date, location, approximate guest numbers, and the level of support you need: full planning, Lite planning, or on-the-day coordination.</p>
+				</details>
+				<details>
+					<summary>Is the consultation free, and how soon will you reply?</summary>
+					<p>Yes, the consultation is free. We aim to respond within one to two business days. For an urgent timeline, call <a href="tel:+447447462409">+44 7447 462409</a>.</p>
+				</details>
+				<details>
+					<summary>Which areas do you cover?</summary>
+					<p>London and UK-wide, including Essex, Hertfordshire, Surrey, Kent and Sussex.</p>
+				</details>
+				<details>
+					<summary>What are your office hours?</summary>
+					<p>9am to 5pm, Monday to Friday.</p>
+				</details>
+			</div>
+
 			<div class="contact-meta">
 				<p class="contact-meta__line"><strong><?php esc_html_e( 'Areas we serve', 'ovents' ); ?></strong>: <?php esc_html_e( 'London and UK-wide, including Essex, Hertfordshire, Surrey, Kent and Sussex.', 'ovents' ); ?></p>
 				<p class="contact-meta__line"><strong><?php esc_html_e( 'Office hours', 'ovents' ); ?></strong>: <?php esc_html_e( '9am to 5pm, Monday to Friday', 'ovents' ); ?></p>

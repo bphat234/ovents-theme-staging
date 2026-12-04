@@ -99,6 +99,77 @@
   var cfg = window.oventsAnalytics || {};
   var id = cfg.measurementId;
   var hasGa = !!id;
+  var gtagScriptLoaded = false;
+  var gtagConfigSent = false;
+
+  function runIdle(fn, timeout) {
+    if (typeof requestIdleCallback === 'function') {
+      requestIdleCallback(fn, { timeout: timeout || 4000 });
+    } else {
+      setTimeout(fn, timeout ? Math.min(timeout, 2500) : 1800);
+    }
+  }
+
+  function sendGaConfig() {
+    if (!hasGa || gtagConfigSent || typeof window.gtag !== 'function') {
+      return;
+    }
+    window.gtag('js', new Date());
+    var config = { anonymize_ip: true };
+    if (hasInternalTrafficCookie()) {
+      config.traffic_type = 'internal';
+    }
+    window.gtag('config', id, config);
+    gtagConfigSent = true;
+  }
+
+  function loadGtagScript(afterLoad) {
+    if (!hasGa) {
+      return;
+    }
+    if (gtagScriptLoaded) {
+      sendGaConfig();
+      if (typeof afterLoad === 'function') {
+        afterLoad();
+      }
+      return;
+    }
+    var script = document.createElement('script');
+    script.async = true;
+    script.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(id);
+    script.onload = function () {
+      gtagScriptLoaded = true;
+      sendGaConfig();
+      if (typeof afterLoad === 'function') {
+        afterLoad();
+      }
+    };
+    document.head.appendChild(script);
+  }
+
+  function scheduleGtagLoad(granted) {
+    if (!hasGa) {
+      return;
+    }
+    function start() {
+      runIdle(function () {
+        loadGtagScript(maybeSendGenerateLead);
+      });
+    }
+    if (granted) {
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', start, { once: true });
+      } else {
+        start();
+      }
+      return;
+    }
+    if (document.readyState === 'complete') {
+      start();
+    } else {
+      window.addEventListener('load', start, { once: true });
+    }
+  }
 
   if (hasGa) {
     window.dataLayer = window.dataLayer || [];
@@ -109,7 +180,7 @@
 
     applyInternalTrafficUrlParam();
 
-    gtag('consent', 'default', {
+    window.gtag('consent', 'default', {
       ad_storage: 'denied',
       ad_user_data: 'denied',
       ad_personalization: 'denied',
@@ -117,21 +188,19 @@
       wait_for_update: 500,
     });
 
-    var script = document.createElement('script');
-    script.async = true;
-    script.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(id);
-    document.head.appendChild(script);
-
-    gtag('js', new Date());
-
-    var config = { anonymize_ip: true };
-    if (hasInternalTrafficCookie()) {
-      config.traffic_type = 'internal';
-    }
-    gtag('config', id, config);
-
     window.oventsUpdateGaConsent = function (granted) {
-      gtag('consent', 'update', {
+      if (!gtagScriptLoaded) {
+        loadGtagScript(function () {
+          window.gtag('consent', 'update', {
+            ad_storage: granted ? 'granted' : 'denied',
+            ad_user_data: granted ? 'granted' : 'denied',
+            ad_personalization: granted ? 'granted' : 'denied',
+            analytics_storage: granted ? 'granted' : 'denied',
+          });
+        });
+        return;
+      }
+      window.gtag('consent', 'update', {
         ad_storage: granted ? 'granted' : 'denied',
         ad_user_data: granted ? 'granted' : 'denied',
         ad_personalization: granted ? 'granted' : 'denied',
@@ -141,18 +210,26 @@
   }
 
   function applyConsent(granted) {
-    if (hasGa && typeof window.oventsUpdateGaConsent === 'function') {
-      window.oventsUpdateGaConsent(granted);
+    if (hasGa) {
+      if (granted) {
+        loadGtagScript(function () {
+          if (typeof window.oventsUpdateGaConsent === 'function') {
+            window.oventsUpdateGaConsent(true);
+          }
+        });
+      } else if (typeof window.oventsUpdateGaConsent === 'function') {
+        window.oventsUpdateGaConsent(false);
+      }
     }
     updateCookieChoice(granted);
   }
 
-  if (hasGa && document.querySelector('.enquiry-thanks')) {
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', maybeSendGenerateLead);
-    } else {
-      maybeSendGenerateLead();
-    }
+  if (hasGa) {
+    var storedEarly = null;
+    try {
+      storedEarly = localStorage.getItem('ovents_consent');
+    } catch (e) {}
+    scheduleGtagLoad(storedEarly === 'granted');
   }
 
   var banner = document.getElementById('ovents-consent-banner');

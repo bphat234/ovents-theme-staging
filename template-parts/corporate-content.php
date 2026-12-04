@@ -13,6 +13,9 @@ $checklist_url = ovents_published_post_url( array( 'corporate-event-planning-che
 $launch_url    = ovents_published_post_url(
 	array( 'plan-product-launch-event-london', 'plan-product-launch-conference-london' )
 );
+$awards_url    = ovents_published_post_url( array( 'plan-company-awards-dinner-london' ) );
+$hiring_corp_url = $home . '/hiring-corporate-event-planner-london/';
+$corp_cost_url   = $home . '/corporate-event-planner-cost-uk/';
 
 $price_full = ovents_corporate_from_price( 'full' );
 $price_lite = ovents_corporate_from_price( 'lite-planning' );
@@ -25,7 +28,7 @@ get_template_part( 'template-parts/inner', 'hero' );
 <section id="page-content" class="section section--inner section--corp-intro" aria-labelledby="corp-planning-heading">
 	<div class="wrap inner-split">
 		<figure class="inner-split__media">
-			<?php ovents_render_manifest_image( 'content-planners-table-session' ); ?>
+			<?php ovents_render_manifest_image( 'content-planners-table-session', array( 'loading' => 'eager' ) ); ?>
 		</figure>
 		<div class="inner-split__copy content-prose">
 			<h2 id="corp-planning-heading">Planned with care, and with discretion.</h2>
@@ -41,6 +44,14 @@ get_template_part( 'template-parts/inner', 'hero' );
 			);
 			?></p>
 		</div>
+	</div>
+</section>
+
+<section class="section section--inner section--corporate-planner-role" aria-labelledby="corp-planner-role-heading">
+	<div class="wrap content-prose">
+		<h2 id="corp-planner-role-heading">What a corporate event planner in London does</h2>
+		<p>A corporate event planner in London, sometimes called a corporate event organiser, plans and coordinates company events so your team can host, not troubleshoot. That usually means the brief, budget and timeline, the venue and supplier coordination, guest communications, and a dedicated team on the day. We do this for launches, conferences, awards dinners, client hospitality and staff celebrations, in London and across the UK, including Essex, Surrey, Hertfordshire, Kent and Sussex.</p>
+		<p>We work alongside your in-house team, agencies and AV partners. We stay with planning and coordination: we do not provide florals, décor, styling or production in-house. If you are deciding who to hire, see <a href="<?php echo esc_url( $hiring_corp_url ); ?>">what to look for when hiring a corporate event planner in London</a> and <a href="<?php echo esc_url( $corp_cost_url ); ?>">how corporate event planner costs work in the UK</a>.</p>
 	</div>
 </section>
 
@@ -66,7 +77,7 @@ get_template_part( 'template-parts/inner', 'hero' );
 					</details>
 					<details>
 						<summary>Galas and awards dinners</summary>
-						<p>Seating, running orders, suppliers and hosting support, planned so the evening moves calmly from arrival to the last toast.</p>
+						<p>Seating, running orders, suppliers and hosting support, planned so the evening moves calmly from arrival to the last toast.<?php if ( $awards_url ) : ?> See our guide on <a href="<?php echo esc_url( $awards_url ); ?>">how to plan a company awards dinner in London</a>.<?php endif; ?></p>
 					</details>
 					<details>
 						<summary>Christmas parties and staff celebrations</summary>
@@ -266,29 +277,24 @@ get_template_part( 'template-parts/inner', 'hero' );
 			<div class="faq">
 				<h2 id="corp-faq-heading">Corporate planning questions</h2>
 				<details>
+					<summary>What does a corporate event planner in London do?</summary>
+					<p>A corporate event planner, or corporate event organiser, looks after the brief, budget and timeline, finds or liaises with the venue and suppliers, and coordinates guests and the day itself, so your team can host. Ovents does this for launches, conferences, awards dinners, client hospitality and staff celebrations, in London and across the UK.</p>
+				</details>
+				<details>
 					<summary>What types of corporate events do you plan?</summary>
 					<p>Conferences, seminars and networking events, product launches and brand activations, galas and awards dinners, corporate Christmas parties and staff celebrations, and client receptions.</p>
 				</details>
 				<details>
-					<summary>Does your team have corporate event experience?</summary>
-					<p>Yes. We have coordinated team events, and we plan weddings and private celebrations. We bring the same process, supplier coordination and attention to the brief to every corporate event.</p>
+					<summary>How much does a corporate event planner cost?</summary>
+					<p>Every event receives a tailored quote, based on the package, the size of the event and how early we are involved. There is no single price. You can read <a href="<?php echo esc_url( $corp_cost_url ); ?>">how corporate event planner costs work in the UK</a>, or <a href="<?php echo esc_url( ovents_corporate_contact_url() ); ?>">book a free discovery call</a> and we will talk it through.</p>
 				</details>
 				<details>
 					<summary>Can you work with our in-house team or agency?</summary>
 					<p>Yes. We work with internal teams, agencies and AV partners, and we follow your brand guidelines, so guests meet one joined-up experience.</p>
 				</details>
 				<details>
-					<summary>Which areas do you cover?</summary>
-					<p>We&rsquo;re based in London and plan events across the UK, including Essex, Surrey, Hertfordshire, Kent and Sussex.</p>
-				</details>
-				<details>
-					<summary>How much does a corporate event planner cost?</summary>
-					<p>
-						<?php if ( $any_price ) : ?>
-							Our packages start from <?php echo esc_html( $price_full ); ?> (Full), <?php echo esc_html( $price_lite ); ?> (Lite planning) and <?php echo esc_html( $price_day ); ?> (Day coordination).
-						<?php endif; ?>
-						Every event receives a tailored quote, based on the package, the size of the event and how early we are involved. <a href="<?php echo esc_url( ovents_corporate_contact_url() ); ?>">Book a free discovery call</a> and we will talk it through.
-					</p>
+					<summary>Do you plan corporate events across the UK?</summary>
+					<p>Yes. We are based in London and plan events across the UK, including Essex, Surrey, Hertfordshire, Kent and Sussex.</p>
 				</details>
 				<details>
 					<summary>Do you offer a post-event wrap-up?</summary>

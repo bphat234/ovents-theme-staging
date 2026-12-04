@@ -43,28 +43,37 @@ $lightbox_urls = array();
 		<?php if ( $intro ) : ?>
 			<p class="portfolio-single__intro"><?php echo esc_html( $intro ); ?></p>
 		<?php endif; ?>
-		<?php if ( $facts ) : ?>
-			<dl class="portfolio-single__facts">
-				<?php foreach ( $facts as $fact ) : ?>
-					<div class="portfolio-single__fact">
-						<dt><?php echo esc_html( $fact['label'] ); ?></dt>
-						<dd><?php echo esc_html( $fact['value'] ); ?></dd>
-					</div>
-				<?php endforeach; ?>
-			</dl>
-		<?php endif; ?>
-		<?php
-		$quote = trim( $meta['quote'] );
-		if ( '' !== $quote && ! ovents_portfolio_intro_is_placeholder( $quote ) ) :
-			?>
-			<blockquote class="portfolio-single__quote">
-				<p><?php echo esc_html( $quote ); ?></p>
-				<?php if ( trim( $meta['quote_attr'] ) ) : ?>
-					<cite><?php echo esc_html( $meta['quote_attr'] ); ?></cite>
-				<?php endif; ?>
-			</blockquote>
-		<?php endif; ?>
-	</header>
+	<?php if ( $facts ) : ?>
+		<dl class="portfolio-single__facts">
+			<?php foreach ( $facts as $fact ) : ?>
+				<div class="portfolio-single__fact">
+					<dt><?php echo esc_html( $fact['label'] ); ?></dt>
+					<dd><?php echo esc_html( $fact['value'] ); ?></dd>
+				</div>
+			<?php endforeach; ?>
+		</dl>
+	<?php endif; ?>
+	<?php
+	$quote = trim( $meta['quote'] );
+	if ( '' !== $quote && ! ovents_portfolio_intro_is_placeholder( $quote ) ) :
+		?>
+		<blockquote class="portfolio-single__quote">
+			<p><?php echo esc_html( $quote ); ?></p>
+			<?php if ( trim( $meta['quote_attr'] ) ) : ?>
+				<cite><?php echo esc_html( $meta['quote_attr'] ); ?></cite>
+			<?php endif; ?>
+		</blockquote>
+	<?php endif; ?>
+</header>
+
+<?php
+$body = isset( $meta['body'] ) ? trim( $meta['body'] ) : '';
+if ( '' !== $body ) :
+	?>
+	<div class="wrap portfolio-single__body content-prose">
+		<?php echo wpautop( wp_kses_post( $body ) ); ?>
+	</div>
+<?php endif; ?>
 
 	<?php if ( $gallery ) : ?>
 		<div class="portfolio-single__gallery" data-portfolio-gallery>
@@ -144,7 +153,12 @@ $lightbox_urls = array();
 		<script type="application/json" id="portfolio-lightbox-data"><?php echo wp_json_encode( array_values( $lightbox_urls ) ); ?></script>
 	<?php endif; ?>
 
-	<?php if ( trim( $meta['photographer'] ) ) : ?>
+	<?php
+	$credit_line = isset( $meta['credit_line'] ) ? trim( $meta['credit_line'] ) : '';
+	if ( '' !== $credit_line ) :
+		?>
+		<p class="wrap portfolio-single__credit"><?php echo esc_html( $credit_line ); ?></p>
+	<?php elseif ( trim( $meta['photographer'] ) ) : ?>
 		<p class="wrap portfolio-single__credit"><?php echo esc_html( sprintf( __( 'Photographs: %s', 'ovents' ), $meta['photographer'] ) ); ?></p>
 	<?php endif; ?>
 

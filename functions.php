@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'OVENTS_VERSION', '2.9.108' );
+define( 'OVENTS_VERSION', '2.9.125' );
 
 require_once get_template_directory() . '/inc/env.php';
 require_once get_template_directory() . '/inc/staging-guard.php';
@@ -26,6 +26,10 @@ require_once get_template_directory() . '/inc/setup.php';
 require_once get_template_directory() . '/inc/nav.php';
 require_once get_template_directory() . '/inc/contact-form.php';
 require_once get_template_directory() . '/inc/portfolio.php';
+require_once get_template_directory() . '/inc/portfolio-migration-2.9.109.php';
+require_once get_template_directory() . '/inc/portfolio-migration-2.9.110.php';
+require_once get_template_directory() . '/inc/portfolio-migration-2.9.112.php';
+require_once get_template_directory() . '/inc/portfolio-migration-2.9.113.php';
 require_once get_template_directory() . '/inc/schema.php';
 require_once get_template_directory() . '/inc/seo.php';
 require_once get_template_directory() . '/inc/rank-math-seo.php';
@@ -39,6 +43,7 @@ require_once get_template_directory() . '/inc/analytics.php';
 require_once get_template_directory() . '/inc/google-testimonials.php';
 require_once get_template_directory() . '/inc/corporate-page.php';
 require_once get_template_directory() . '/inc/journal.php';
+require_once get_template_directory() . '/inc/fonts.php';
 require_once get_template_directory() . '/inc/performance.php';
 
 add_action(

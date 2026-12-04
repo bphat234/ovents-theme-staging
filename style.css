@@ -3,9 +3,26 @@ Theme Name: Ovents
 Theme URI: https://ovents.co.uk/
 Author: BrandNod
 Description: Event planning and coordination: weddings, corporate and private celebrations.
-Version: 2.9.108
+Version: 2.9.125
 Text Domain: ovents
 */
+
+@font-face {
+	font-family: "Playfair Display";
+	font-style: normal;
+	font-weight: 400 500;
+	font-display: swap;
+	src: url("assets/fonts/playfair-display-latin.woff2") format("woff2");
+	unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+	font-family: "Playfair Display";
+	font-style: italic;
+	font-weight: 400;
+	font-display: swap;
+	src: url("assets/fonts/playfair-display-latin-italic.woff2") format("woff2");
+	unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
 
 :root {
 	/* Editorial light surfaces (warm white + cream bands) */
@@ -4276,8 +4293,17 @@ body:not(.home) main > :is(section.hero, section.inner-hero) ~ section:nth-child
 	.section--contact .enquiry-form__submit { width: 100%; min-width: 0; }
 }
 
-.testimonial-stars { margin: 0 0 0.75rem; letter-spacing: 0.12em; font-size: 0.9rem; line-height: 1; }
-.testimonial-stars__star { color: rgba(28, 27, 26, 0.2); }
+.testimonial-stars {
+	margin: 0 0 0.75rem;
+	letter-spacing: 0.12em;
+	font-size: 0.9rem;
+	line-height: 1;
+	font-family: "Apple Color Emoji", "Segoe UI Symbol", "Noto Color Emoji", ui-sans-serif, system-ui, sans-serif;
+}
+.testimonial-stars__star {
+	color: rgba(28, 27, 26, 0.2);
+	font-family: inherit;
+}
 .testimonial-stars__star.is-filled { color: var(--gold); }
 .testimonial--google .testimonial__meta { display: block; font-size: 0.85rem; color: #6b6966; font-style: normal; margin-top: 0.25rem; }
 .testimonial__more { margin-top: 0.75rem; font-size: 0.9rem; }

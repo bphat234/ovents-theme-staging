@@ -8,6 +8,8 @@ $home = untrailingslashit( home_url() );
 $img  = static function ( $file ) {
 	return esc_url( get_theme_file_uri( 'assets/img/' . ltrim( $file, '/' ) ) );
 };
+$planning_levels_url = $home . '/full-planning-vs-partial-planning-vs-on-the-day-coordination/';
+$wedding_cost_url      = $home . '/wedding-planner-cost-uk/';
 ?>
 <?php
 get_template_part( 'template-parts/inner', 'hero' );
@@ -16,7 +18,7 @@ get_template_part( 'template-parts/inner', 'hero' );
 <section id="page-content" class="section section--inner" aria-labelledby="weddings-intro-heading">
 	<div class="wrap inner-split">
 		<figure class="inner-split__media">
-			<?php ovents_render_manifest_image( 'content-erica-samuel-first-dance' ); ?>
+			<?php ovents_render_manifest_image( 'content-erica-samuel-first-dance', array( 'loading' => 'eager' ) ); ?>
 		</figure>
 		<div class="inner-split__copy content-prose">
 			<h2 id="weddings-intro-heading">Wherever you&rsquo;re starting from.</h2>
@@ -37,7 +39,7 @@ get_template_part( 'template-parts/inner', 'hero' );
 			</article>
 			<article class="service-tier">
 				<h3>Lite planning</h3>
-				<p>Support at the stage you need most: refining a plan you have started, coordinating key suppliers, or joining part-way through.</p>
+				<p>Support at the stage you need most: refining a plan you have started, coordinating key suppliers, or joining part-way through. <a href="<?php echo esc_url( $planning_levels_url ); ?>">What a partial wedding planner covers</a>.</p>
 				<a class="link-explore" href="<?php echo esc_url( $home . '/contact/' ); ?>">Enquire about Lite planning</a>
 			</article>
 			<article class="service-tier">
@@ -91,20 +93,24 @@ ovents_render_testimonial_proof_section( 'weddings' );
 			<div class="faq">
 				<h2 id="weddings-faq-heading">Wedding planning questions</h2>
 				<details>
-					<summary>What is the difference between wedding planning and coordination?</summary>
-					<p>Planning is the work before the day: research, suppliers, timelines and decisions. Coordination is the work of delivering that plan on the day. We offer both, including coordination on its own.</p>
+					<summary>What is the difference between full planning, partial planning and on-the-day coordination?</summary>
+					<p>Full planning starts at the beginning: research, suppliers, timelines and decisions, then the day itself. A partial wedding planner joins once you have already started, often after the venue is booked, and completes the remaining planning as well as running the day. On-the-day coordination delivers the plan on the wedding day. We offer all three. There is a fuller comparison in our guide to <a href="<?php echo esc_url( $planning_levels_url ); ?>">full, partial or on-the-day wedding planning</a>.</p>
 				</details>
 				<details>
-					<summary>Can we book coordination without full planning?</summary>
-					<p>Yes. Tell us what you have already booked, and we will outline on-the-day or Lite support.</p>
+					<summary>Can we book a partial wedding planner or coordination only?</summary>
+					<p>Yes. Tell us what you have already booked, and we will outline Lite (partial) support or on-the-day coordination.</p>
 				</details>
 				<details>
 					<summary>Do you plan weddings outside London?</summary>
-					<p>Yes. We are based in London and work across the UK.</p>
+					<p>Yes. We are based in London and work across the UK, including England, Scotland, Wales and Northern Ireland.</p>
 				</details>
 				<details>
-					<summary>Do you work on multicultural weddings?</summary>
-					<p>Yes. We regularly support celebrations with more than one event, outfit changes and a detailed guest flow.</p>
+					<summary>Do you work on multicultural or multi-part weddings?</summary>
+					<p>Yes. We regularly support celebrations with more than one event, outfit changes, venue changes and a detailed guest flow.</p>
+				</details>
+				<details>
+					<summary>How much does a wedding planner cost in the UK?</summary>
+					<p>Every proposal is itemised after a free consultation. The cost depends on your date, location, guest numbers and the level of planning or coordination you need. You can also read our guide to <a href="<?php echo esc_url( $wedding_cost_url ); ?>">wedding planner cost in the UK</a>.</p>
 				</details>
 				<p class="service-faq__more"><a href="<?php echo esc_url( $home . '/faq/#faq-weddings' ); ?>">More planning FAQs</a></p>
 			</div>

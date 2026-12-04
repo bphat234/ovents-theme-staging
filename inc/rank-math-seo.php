@@ -415,7 +415,7 @@ function ovents_sync_rank_math_page_meta() {
 			}
 			$row = $portfolio_map[ $post->post_name ];
 			ovents_rank_math_apply_seo_row( (int) $post->ID, $row );
-			ovents_rank_math_sync_post_title( (int) $post->ID, $row );
+			// Portfolio H1/card titles come from seed data and scoped migrations — not from SEO title.
 			ovents_rank_math_sync_portfolio_content( (int) $post->ID, $row );
 		}
 	}
@@ -441,6 +441,17 @@ add_action(
 
 if ( function_exists( 'ovents_rank_math_active' ) && ovents_rank_math_active() ) {
 	add_filter( 'rank_math/sitemap/enable_authors', '__return_false' );
+	add_filter(
+		'rank_math/sitemap/index/entry',
+		static function ( $index, $type ) {
+			if ( 'author' === $type ) {
+				return false;
+			}
+			return $index;
+		},
+		10,
+		2
+	);
 	add_filter( 'rank_math/opengraph/type', 'ovents_rank_math_opengraph_type', 20 );
 	add_filter(
 		'rank_math/snippet/rich_snippet_article',

@@ -54,6 +54,35 @@ function ovents_theme_img_readable( $relative_path ) {
 }
 
 /**
+ * First manifest image on service intro (#page-content .inner-split) should not lazy-load.
+ *
+ * @param array<string, mixed> $args Image render args.
+ * @return array<string, mixed>
+ */
+function ovents_maybe_eager_page_content_intro_image( array $args ) {
+	static $done = false;
+
+	if ( $done || ! is_page() ) {
+		return $args;
+	}
+
+	$post = get_queried_object();
+	if ( ! $post instanceof WP_Post ) {
+		return $args;
+	}
+
+	if ( ! in_array( $post->post_name, array( 'weddings', 'corporate-events', 'parties' ), true ) ) {
+		return $args;
+	}
+
+	$done              = true;
+	$args['loading']   = 'eager';
+	$args['decoding']  = 'async';
+
+	return $args;
+}
+
+/**
  * Output a <picture> for a manifest image.
  *
  * @param string               $name Manifest name.
@@ -74,6 +103,7 @@ function ovents_render_manifest_image( $name, $args = array() ) {
 		'decoding'      => 'async',
 	);
 	$args     = wp_parse_args( $args, $defaults );
+	$args     = ovents_maybe_eager_page_content_intro_image( $args );
 
 	$jpg_path    = '';
 	$webp_800    = '';
@@ -545,15 +575,21 @@ function ovents_journal_post_hero_preload_urls( $post_id ) {
 	if ( $thumb_id <= 0 ) {
 		return array();
 	}
-	$mobile_down  = image_downsize( $thumb_id, 'ovents-journal-768' );
-	$desktop_down = image_downsize( $thumb_id, 'ovents-journal-1024' );
-	$mobile       = is_array( $mobile_down ) ? (string) $mobile_down[0] : '';
-	$desktop      = is_array( $desktop_down ) ? (string) $desktop_down[0] : '';
+	$mobile  = (string) wp_get_attachment_image_url( $thumb_id, 'ovents-journal-768' );
+	$desktop = (string) wp_get_attachment_image_url( $thumb_id, 'ovents-journal-1024' );
+	if ( '' === $mobile ) {
+		$mobile_down = image_downsize( $thumb_id, 'ovents-journal-768' );
+		$mobile      = is_array( $mobile_down ) ? (string) $mobile_down[0] : '';
+	}
+	if ( '' === $desktop ) {
+		$desktop_down = image_downsize( $thumb_id, 'ovents-journal-1024' );
+		$desktop      = is_array( $desktop_down ) ? (string) $desktop_down[0] : '';
+	}
 	if ( '' === $mobile ) {
 		$mobile = (string) wp_get_attachment_image_url( $thumb_id, 'medium_large' );
 	}
 	if ( '' === $desktop ) {
-		$desktop = (string) wp_get_attachment_image_url( $thumb_id, 'large' );
+		$desktop = $mobile !== '' ? $mobile : (string) wp_get_attachment_image_url( $thumb_id, 'large' );
 	}
 	$sizes_attr = '100vw';
 	$out        = array(
@@ -597,18 +633,24 @@ function ovents_render_journal_post_hero_image( $post_id, $args = array() ) {
 			'fetchpriority' => 'high',
 		)
 	);
-	echo wp_get_attachment_image(
-		$thumb_id,
-		'ovents-journal-768',
-		false,
-		array(
-			'class'          => (string) $args['img_class'],
-			'loading'        => 'eager',
-			'decoding'       => 'async',
-			'fetchpriority'  => (string) $args['fetchpriority'],
-			'sizes'          => '100vw',
-		)
-	);
+	$src_data = image_downsize( $thumb_id, 'ovents-journal-768' );
+	if ( ! is_array( $src_data ) || empty( $src_data[0] ) ) {
+		return false;
+	}
+	$src    = (string) $src_data[0];
+	$width  = (int) $src_data[1];
+	$height = (int) $src_data[2];
+	$srcset = wp_get_attachment_image_srcset( $thumb_id, 'ovents-journal-768' );
+	if ( ! is_string( $srcset ) || '' === $srcset ) {
+		$srcset = ovents_journal_attachment_srcset_capped( $thumb_id, 1024 );
+	}
+	$img_class = esc_attr( (string) $args['img_class'] );
+	$fp        = esc_attr( (string) $args['fetchpriority'] );
+	echo '<img class="' . $img_class . '" src="' . esc_url( $src ) . '" width="' . $width . '" height="' . $height . '"';
+	if ( '' !== $srcset ) {
+		echo ' srcset="' . esc_attr( $srcset ) . '" sizes="100vw"';
+	}
+	echo ' loading="eager" decoding="async" fetchpriority="' . $fp . '" alt="" role="presentation">';
 	return true;
 }
 

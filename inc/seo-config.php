@@ -63,14 +63,14 @@ function ovents_seo_config() {
 			'focus_keyword'  => 'luxury wedding planner London',
 		),
 		'corporate-events' => array(
-			'title'          => 'Corporate Event Planner London & UK | Ovents',
-			'description'    => 'Corporate event planner London: discreet, polished events across the UK, planned for clients, colleagues and partners.',
+			'title'          => 'Corporate event planner London & the UK | Ovents',
+			'description'    => 'Corporate event planner in London for launches, awards dinners and conferences, UK-wide. Planning and coordination so you can host. Book a free consultation.',
 			'h1'             => 'Corporate event planners in London',
 			'focus_keyword'  => 'corporate event planner London',
 		),
 		'parties'          => array(
-			'title'          => 'Private Party Planner London & UK | Ovents',
-			'description'    => 'Private party planner London, working across the UK. Birthdays, anniversaries and private celebrations, planned so you can enjoy them.',
+			'title'          => 'Private party planner in London & the UK | Ovents',
+			'description'    => 'Private party planner in London for birthdays, engagement parties and celebrations across the UK, planned so you can enjoy them. Book a free consultation.',
 			'h1'             => 'Private party planners in London',
 			'focus_keyword'  => 'private party planner London',
 		),

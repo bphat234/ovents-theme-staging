@@ -172,16 +172,24 @@ $home_h1     = function_exists( 'ovents_page_h1' ) ? ovents_page_h1() : 'Wedding
 		</div>
 		<div class="faq faq-home-questions">
 		<details>
-			<summary>Where is Ovents based?</summary>
-			<p>We’re based in London, and we plan events across the UK.</p>
+			<summary>Where is Ovents based, and do you work across the UK?</summary>
+			<p>We are based in London, and we plan and coordinate events across the UK.</p>
+		</details>
+		<details>
+			<summary>What types of events do you plan?</summary>
+			<p>We offer event planning and coordination for weddings, corporate events and private parties.</p>
+		</details>
+		<details>
+			<summary>What is the difference between event planning and on-the-day coordination?</summary>
+			<p>Planning is the work before the day: the brief, budget, venue, suppliers and timeline. On-the-day coordination is the work of delivering that plan on the day. We offer full planning, partial planning and on-the-day coordination.</p>
 		</details>
 		<details>
 			<summary>How do we enquire?</summary>
 			<p>Use our <a href="<?php echo esc_url( $home . '/contact/' ); ?>">contact form</a>, and tell us your date, location and event type if you have them.</p>
 		</details>
 		<details>
-			<summary>Do you plan weddings and corporate events?</summary>
-			<p>Yes. We offer event planning and coordination for weddings, corporate events and private parties. Look at our <a href="#services">services</a>, or get in touch and tell us about your day.</p>
+			<summary>Is the first consultation free?</summary>
+			<p>Yes. We begin with a free consultation, then send an itemised proposal and clear next steps, with no obligation.</p>
 		</details>
 		</div>
 	</div>

@@ -8,6 +8,9 @@ $home = untrailingslashit( home_url() );
 $img  = static function ( $file ) {
 	return esc_url( get_theme_file_uri( 'assets/img/' . ltrim( $file, '/' ) ) );
 };
+$milestone_url   = $home . '/milestone-birthday-party-ideas/';
+$private_evt_url = $home . '/private-event-planning-london/';
+$party_venue_url = $home . '/choose-private-party-venue-london/';
 ?>
 <?php
 get_template_part( 'template-parts/inner', 'hero' );
@@ -16,11 +19,12 @@ get_template_part( 'template-parts/inner', 'hero' );
 <section id="page-content" class="section section--inner" aria-labelledby="parties-bespoke-heading">
 	<div class="wrap inner-split">
 		<figure class="inner-split__media">
-			<?php ovents_render_manifest_image( 'content-cupcakes' ); ?>
+			<?php ovents_render_manifest_image( 'content-cupcakes', array( 'loading' => 'eager' ) ); ?>
 		</figure>
 		<div class="inner-split__copy content-prose">
 			<h2 id="parties-bespoke-heading">Wherever you&rsquo;re starting from.</h2>
 			<p>As a private party planner in London, we shape celebrations across the UK around your guest list, venue and budget. You should enjoy the occasion, not manage suppliers in the middle of it.</p>
+			<p>We also plan engagement parties and other personal celebrations, with the same discretion as a milestone birthday or an anniversary. If you want a personal party planner to look after the venue, suppliers and timings, we can join from the first conversation or only for the night. For a longer read, see <a href="<?php echo esc_url( $milestone_url ); ?>">milestone birthday party ideas</a>, <a href="<?php echo esc_url( $private_evt_url ); ?>">private event planning in London</a>, and <a href="<?php echo esc_url( $party_venue_url ); ?>">how to choose a private party venue in London</a>.</p>
 			<p>We build a run sheet, brief the suppliers and stay on hand on the night, so you can host, not troubleshoot. We plan private parties in London and across Essex, Hertfordshire, Surrey, Kent, Sussex and the wider UK.</p>
 			<p>Some celebrations are shared widely; others are held quietly among the people who matter. We plan both with the same care, and the same discretion.</p>
 		</div>
@@ -79,6 +83,10 @@ ovents_render_testimonial_proof_section( 'parties' );
 					<span>Intimate dinners and anniversary gatherings, with venue liaison and supplier coordination.</span>
 				</li>
 				<li>
+					<strong>Engagement parties</strong>
+					<span>Engagement parties and other personal celebrations, planned so you can be with your guests.</span>
+				</li>
+				<li>
 					<strong>Larger gatherings</strong>
 					<span>Larger celebrations, with hosting support, guest flow and coordination on the night.</span>
 				</li>
@@ -120,20 +128,24 @@ ovents_render_testimonial_proof_section( 'parties' );
 			<div class="faq">
 				<h2 id="parties-faq-heading">Party planning questions</h2>
 				<details>
+					<summary>What does a private party planner in London do?</summary>
+					<p>A private party planner plans and coordinates the celebration so you can be with your guests, not managing suppliers. That usually means the venue, budget and timeline, supplier liaison, a run sheet, and direction on the night. Ovents does this in London and across the UK.</p>
+				</details>
+				<details>
+					<summary>Do you plan birthday, milestone and engagement parties?</summary>
+					<p>Yes. We plan birthdays, milestone celebrations, bridal and baby showers, graduate balls, anniversaries, engagement parties and larger gatherings, with the same calm, organised approach.</p>
+				</details>
+				<details>
 					<summary>Can you plan parties in private homes?</summary>
 					<p>Yes. We adapt the logistics to your space, including private homes, restaurants, rooftops and marquee venues.</p>
 				</details>
 				<details>
-					<summary>Do you provide entertainment and catering contacts?</summary>
-					<p>We introduce DJs, bands, caterers and other trusted suppliers who suit your brief and your budget.</p>
+					<summary>Can you join just for the night?</summary>
+					<p>Yes. Our day coordination package is for celebrations you have largely planned yourself. We join around six weeks out, refine the logistics with suppliers, and coordinate on the night.</p>
 				</details>
 				<details>
-					<summary>Do you offer Lite planning?</summary>
-					<p>Yes. We can join at any stage, from full planning to support on the night.</p>
-				</details>
-				<details>
-					<summary>Can you join mid-planning?</summary>
-					<p>Yes. Many clients invite us a few weeks before the event to refine the logistics and coordinate on the night.</p>
+					<summary>Do you plan parties outside London?</summary>
+					<p>Yes. We plan private parties in London and across Essex, Hertfordshire, Surrey, Kent, Sussex and the wider UK.</p>
 				</details>
 				<p class="service-faq__more"><a href="<?php echo esc_url( $home . '/faq/#faq-parties' ); ?>">More planning FAQs</a></p>
 			</div>

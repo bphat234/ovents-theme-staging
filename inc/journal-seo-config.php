@@ -35,8 +35,8 @@ function ovents_journal_seo_config() {
 			'focus_keyword' => 'corporate event planning checklist',
 		),
 		'plan-product-launch-conference-london'                        => array(
-			'title'         => 'Product launch event management in London | Ovents',
-			'description'   => 'How to plan a product launch event in London: event management from the brief, venue and programme to the day, in-house or with a product launch event agency.',
+			'title'         => 'Product launch event agency in London | Ovents',
+			'description'   => 'London product launch event agency: planning and coordination of the brief, venue, programme and the day. Book a free consultation with Ovents.',
 			'focus_keyword' => 'product launch event',
 			'post_title'    => 'Plan a product launch event in London',
 		),
@@ -52,8 +52,8 @@ function ovents_journal_seo_config() {
 			'post_title'    => 'Wedding party entertainment ideas guests love',
 		),
 		'plan-company-awards-dinner-london'                            => array(
-			'title'         => 'Plan a company awards dinner in London | Ovents',
-			'description'   => 'Plan a company awards dinner in London: the brief, venue, programme, supplier coordination and a simple timeline from first meeting to follow-up.',
+			'title'         => 'Corporate awards dinner planner, London | Ovents',
+			'description'   => 'A corporate awards dinner planner in London: brief, venue, programme and supplier coordination, in London and across the UK. Book a free consultation.',
 			'focus_keyword' => 'plan a company awards dinner in London',
 		),
 		'choose-private-party-venue-london'                            => array(

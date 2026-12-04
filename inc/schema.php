@@ -100,6 +100,19 @@ add_action(
 			echo '<script type="application/ld+json">' . wp_json_encode( $faq, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) . '</script>' . "\n";
 		}
 
+		if ( is_front_page() || is_page( array( 'weddings', 'corporate-events', 'parties', 'contact' ) ) ) {
+			require_once get_template_directory() . '/inc/service-page-faq-schema-data.php';
+			$faq_slug = 'home';
+			if ( ! is_front_page() ) {
+				$page = get_queried_object();
+				if ( $page instanceof WP_Post ) {
+					$faq_slug = $page->post_name;
+				}
+			}
+			$faq_items = ovents_service_page_faq_schema_items( $faq_slug );
+			ovents_echo_faqpage_schema( $faq_items );
+		}
+
 		if ( is_singular( 'post' ) && function_exists( 'ovents_extract_post_faq_items' ) ) {
 			$post_faq = ovents_extract_post_faq_items( get_queried_object() );
 			if ( ! empty( $post_faq ) ) {
